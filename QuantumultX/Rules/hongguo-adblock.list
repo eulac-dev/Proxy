@@ -1,0 +1,185 @@
+# 红果短剧广告域名 · Quantumult X 分流规则
+# 整理日期：2026-12-14
+# 用法：把本文件全部内容粘贴到 QX 配置的 [filter_local] 段，并放在 final 规则之前。
+#       若改作远程分流引用，建议 force-policy=reject、inserted-resource=true。
+# 说明：默认启用的为多源交叉出现的广告 SDK / 广告接口 / 广告素材 / 广告视频域名，
+#       以及一组可整段注释掉的埋点上报域名。语义不确定、来源互相冲突或可能误伤
+#       奖励/直播/小游戏的域名，统一放在文末注释区，默认不启用。
+# 注意：QX 默认开启「分流匹配优化」，优先级大致为
+#       host > host-suffix > host-wildcard > host-keyword。
+#       若你已有 host-suffix, snssdk.com/zijieapi.com/byteimg.com, direct 之类
+#       宽泛直连规则，它可能抢在关键词 reject 之前生效，请检查 QX 请求记录。
+# 来源（公开规则集与实机抓包项目，域名逐条合并去重）：
+#   - https://github.com/k6nfmm7dbr-commits/hongguo-lite
+#   - https://github.com/alanbulan/hongguo-shadowrocket
+#   - https://github.com/abclq/home-dns-adblock
+#   - https://github.com/zqzess/rule_for_quantumultX （番茄小说，与红果共用字节广告域）
+#   - https://github.com/TG-Twilight/AWAvenue-Ads-Rule （字节广告域交叉核对）
+
+# ============================================================
+# 一、穿山甲 / Pangle / GroMore 广告 SDK（关键词兜底 + 精确域名）
+# 关键词 pangolin 覆盖 pangolin-sdk-toutiao{,-b,1,2,3,4,5}.com、
+# pangolin-dsp-toutiao{,-b}.com、pangolin-{hl,lf,lq}.snssdk.com 及其子域；
+# 下面的精确域名与关键词重复，保留是为了可审计，以及删掉关键词时仍能生效。
+# ============================================================
+host-keyword, pangolin, reject
+host-keyword, pglstatp, reject
+host-suffix, pangolin-sdk-toutiao.com, reject
+host-suffix, pangolin-sdk-toutiao-b.com, reject
+host-suffix, pangolin-sdk-toutiao1.com, reject
+host-suffix, pangolin-dsp-toutiao.com, reject
+host-suffix, pangolin-dsp-toutiao-b.com, reject
+host-suffix, pglstatp-toutiao.com, reject
+host-suffix, pglstatp-toutiao-b.com, reject
+host-suffix, pglstatp-sdk-toutiao.com, reject
+host-suffix, pglstatp-snssdk-toutiao.com, reject
+host-suffix, panplayable-toutiao.com, reject
+host-suffix, panplayable-toutiao-b.com, reject
+host-suffix, pangle.io, reject
+host-suffix, pangle.cn, reject
+host, api-access.pangolin-sdk-toutiao.com, reject
+host, api-access.pangolin-sdk-toutiao-b.com, reject
+host, api-access.pangolin-sdk-toutiao1.com, reject
+host, api-access.pangolin-sdk-toutiao2.com, reject
+host, api-access.pangolin-sdk-toutiao3.com, reject
+host, api-access.pangolin-sdk-toutiao4.com, reject
+host, api-access.pangolin-sdk-toutiao5.com, reject
+host, api.pangolin-sdk-toutiao.com, reject
+host, api.pangolin-sdk-toutiao-b.com, reject
+host, api.pangolin-sdk-toutiao1.com, reject
+host, log-api.pangolin-sdk-toutiao.com, reject
+host, gromore.pangolin-sdk-toutiao.com, reject
+host, novel.pangolin-sdk-toutiao.com, reject
+host, ether-pack.pangolin-sdk-toutiao.com, reject
+host, pangolin-hl.snssdk.com, reject
+host, pangolin-lf.snssdk.com, reject
+host, pangolin-lq.snssdk.com, reject
+host, lf3-ad-union-sdk.pglstatp-toutiao.com, reject
+host, lf6-ad-union-sdk.pglstatp-toutiao.com, reject
+host, sf3-fe-tos.pglstatp-toutiao.com, reject
+host, sf6-fe-tos.pglstatp-toutiao.com, reject
+host, sf16-static.i18n-pglstatp.com, reject
+
+# ============================================================
+# 二、字节广告决策 / 计费接口（只拦 ads 子域，不碰 zijieapi.com 主域）
+# ============================================================
+host, ad.toutiao.com, reject
+host, ad.zijieapi.com, reject
+host, ads3-normal.zijieapi.com, reject
+host, ads3-normal-hl.zijieapi.com, reject
+host, ads3-normal-lf.zijieapi.com, reject
+host, ads3-normal-lq.zijieapi.com, reject
+host, ads5-normal.zijieapi.com, reject
+host, ads5-normal-hl.zijieapi.com, reject
+host, ads5-normal-lf.zijieapi.com, reject
+host, ads5-normal-lq.zijieapi.com, reject
+# 未来轮换变体的通配兜底（如 ads*-normal-xh/-zb/-gl2 等曾在通用列表出现）
+host-wildcard, ads*-normal.zijieapi.com, reject
+host-wildcard, ads*-normal-*.zijieapi.com, reject
+# 广告位调度 TNC（zijieapi 线路）
+host, tnc0-aliec2.zijieapi.com, reject
+host, tnc0-alisc1.zijieapi.com, reject
+host, tnc3-aliec2.zijieapi.com, reject
+host, tnc3-alisc1.zijieapi.com, reject
+
+# ============================================================
+# 三、广告素材签名域（注意：p*-novel-sign.byteimg.com 是正片签名，绝不能拦）
+# ============================================================
+host-keyword, -ad-sign.byteimg.com, reject
+host, p3-ad-sign.byteimg.com, reject
+host, p6-ad-sign.byteimg.com, reject
+host, p9-ad-sign.byteimg.com, reject
+
+# ============================================================
+# 四、广告视频本体（正片走 *-reading-video.qznovelvod.com，不受影响；
+#     绝不能整域拦 qznovelvod.com）
+# ============================================================
+host-keyword, -ad.qznovelvod.com, reject
+host, v5-reading-ad.qznovelvod.com, reject
+host, v6-reading-ad.qznovelvod.com, reject
+host, v9-reading-ad.qznovelvod.com, reject
+host, v11-reading-ad.qznovelvod.com, reject
+host, v13-reading-ad.qznovelvod.com, reject
+host, v26-reading-ad.qznovelvod.com, reject
+host, v96-reading-ad.qznovelvod.com, reject
+host, v5-bd-daily-reading-ad.qznovelvod.com, reject
+host, v5-se-sjy-daily-reading-ad.qznovelvod.com, reject
+
+# ============================================================
+# 五、广告跳转 / 激励弹窗 / 归因
+# ============================================================
+host, zlink.ugsdk.cn, reject
+host, praisewindow.ugsdk.cn, reject
+host, dig.bdurl.net, reject
+host, activity-ag.awemeughun.com, reject
+
+# ============================================================
+# 六、埋点 / 上报（与广告强相关，但不是广告本身；
+#     若金币/签到/看广告得奖励异常，先整段注释掉这一节）
+# ============================================================
+host, mon.toutiaocloud.com, reject
+host, mon.toutiaocloud.net, reject
+host, i.snssdk.com, reject
+host, i-lq.snssdk.com, reject
+host, mcs.snssdk.com, reject
+host-suffix, applog.fqnovel.com, reject
+host-keyword, -applog.fqnovel.com, reject
+host, log3-applog-lf.fqnovel.com, reject
+host, log5-applog-hl.fqnovel.com, reject
+host, log5-applog-lf.fqnovel.com, reject
+host, rtlog3-applog-hl.fqnovel.com, reject
+host, rtlog3-applog-lf.fqnovel.com, reject
+host, rtlog5-applog-hl.fqnovel.com, reject
+host, rtlog5-applog-lf.fqnovel.com, reject
+host-keyword, -misc.fqnovel.com, reject
+host, mon3-misc-lf.fqnovel.com, reject
+host, mon11-misc-hl.fqnovel.com, reject
+host, mon11-misc-lf.fqnovel.com, reject
+host, applog.zijieapi.com, reject
+host, log.zijieapi.com, reject
+host, sf3-ttcdn-tos.pstatp.com, reject
+
+# ============================================================
+# 七、可选区（默认注释，不要整段无脑启用）
+# 以下域名确实在公开红果/番茄规则里出现过，但语义不确定、来源冲突，
+# 或可能误伤奖励、直播、小游戏、登录等功能。逐条开启、逐条验证。
+# ============================================================
+# is.snssdk.com 有来源称是风控/设备注册、拦了 App 功能异常，
+# 也有来源把它当穿山甲上报拦。默认不启用。
+# host, is.snssdk.com, reject
+# host, is-lq.snssdk.com, reject
+# host, is-hl.snssdk.com, reject
+# host, security-lq.snssdk.com, reject
+# host, vas-lf-x.snssdk.com, reject
+# host, tnc3-alisc1.snssdk.com, reject
+# host, tnc3-aliec2.snssdk.com, reject
+# host, tnc3-bjlgy.snssdk.com, reject
+# host, abtest-ch.snssdk.com, reject
+# host, mssdk.zijieapi.com, reject
+# 小游戏广告位（红果内是否触发不确定）
+# host, minigame3-normal-hl.zijieapi.com, reject
+# host, minigame3-normal-lf.zijieapi.com, reject
+# host, minigame3-normal-lq.zijieapi.com, reject
+# host, minigame5-normal-hl.zijieapi.com, reject
+# host, minigame5-normal-lf.zijieapi.com, reject
+# host, minigame5-normal-lq.zijieapi.com, reject
+# 直播相关（可能误伤直播）
+# host, webcast5-open-hl.douyin.com, reject
+# host, webcast5-open-hl.douyin.com.c.dsa.cdnbuild.net, reject
+# host, l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com, reject
+# 单次抓包出现的随机广告 CDN / 第三方 SDK（时效性与归属都不确定）
+# host, wmzfylgdsz.com, reject
+# host, api.iegadp.qq.com, reject
+# host, apd-pcdnwxlogin.teg.tencent-cloud.net, reject
+# host, msync-im1-vip6-std.easemob.com, reject
+
+# ============================================================
+# 八、明确排除（网上有规则拦过，但已有多源实测误伤，不要加回来）
+#   qznovelvod.com / fqnovelvod.com   正片视频 CDN
+#   byteimg.com / douyinpic.com       广告与正片共用图床
+#   snssdk.com / zijieapi.com / fqnovel.com 整域   字节主 API，App 会打不开
+#   p3/p6/p9-novel-sign.byteimg.com   正片签名 CDN
+#   api3/api5-normal-sinfonlinea.fqnovel.com       反作弊风控
+#   byteorge.com / bytegoofy.com / bytedance.com 整域、*.ixigua.com 小说子域
+#   douyincdn.com / fqnovelpic.com / bytegecko.com / gecko.snssdk.com
+# ============================================================
