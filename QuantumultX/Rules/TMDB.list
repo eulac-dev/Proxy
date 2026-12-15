@@ -1,0 +1,52 @@
+# TMDB (The Movie Database) · Quantumult X 分流规则
+# 整理日期：2026-12-15
+#
+# 用法：
+#   1. 把本文件粘贴到 QX 配置的 [filter_local] 段，放在 final 之前。
+#   2. 策略统一写的是内置 proxy，开箱可用；也可把 ", proxy" 批量
+#      替换成你自己的策略组名。TMDB 对出口地区不敏感，
+#      选延迟低、稳定的节点即可，不必和 Muse/ChatGPT 共用固定节点。
+#
+# 避坑说明：
+#   - 两个后缀缺一不可：themoviedb.org 覆盖 www / api / auth /
+#     media / developer 等子域；tmdb.org 覆盖 image / images /
+#     api / files 等子域。只写 api.themoviedb.org 会漏海报图，
+#     只写 image.tmdb.org 会漏元数据 API，刮削就会一半成功一半失败。
+#   - 图片实际走 BunnyCDN，CNAME 到 tmdb-image-prod.b-cdn.net 与
+#     tmdb-web-image-prod.b-cdn.net，下面用精确域名补齐；
+#     不要写 host-suffix, b-cdn.net，那会连坐所有 BunnyCDN 站点。
+#   - TMDB 在国内主要是 DNS 污染：不要把 themoviedb.org / tmdb.org
+#     加入 dns_exclusion_list，也不要给它们指定 119.29.29.29 等
+#     国内 DNS 解析，让 QX 用 fake-ip + 节点远程解析，才能绕开污染。
+#   - 若你配置里有 geoip, cn, direct，不用担心它抢走 TMDB：
+#     域名规则优先级高于 IP 类规则，TMDB 域名会先命中下面的 proxy。
+#   - QX 只管本机流量。NAS / 电视上的 Emby、Jellyfin、Plex、Infuse
+#     刮削不经过手机 QX，需要在 NAS/路由器侧另行代理，
+#     或在刮削软件里填 TMDB 反向代理域名（自建域名不在本规则内，
+#     需自行加一条 host, 你的域名, proxy）。
+#   - 刮削报 401 是 API Key/Token 填错，报 429 是请求太频繁，
+#     都不是分流问题，改规则解决不了。
+#
+# 来源（2026-12-15 核对）：
+#   - https://github.com/blackmatrix7/ios_rule_script （rule/QuantumultX/Tmdb）
+#   - https://github.com/MetaCubeX/meta-rules-dat （geosite/classical/tmdb.yaml）
+#   - https://github.com/v2fly/domain-list-community （data/tmdb）
+
+# ============================================================
+# TMDB 核心（默认启用，全部走 proxy）
+# ============================================================
+host-suffix, themoviedb.org, proxy
+host-suffix, tmdb.org, proxy
+host, tmdb-image-prod.b-cdn.net, proxy
+host, tmdb-web-image-prod.b-cdn.net, proxy
+
+# ============================================================
+# 可选：相关刮削源（不是 TMDB 本身，默认注释）
+# Emby/Jellyfin/Plex/Infuse 刮削时常同时访问这些源，
+# 若海报墙仍有缺图/缺信息，可逐条开启。
+# ============================================================
+# host-suffix, thetvdb.com, proxy
+# host-suffix, fanart.tv, proxy
+# host-suffix, trakt.tv, proxy
+# host-suffix, imdb.com, proxy
+# host-suffix, media-amazon.com, proxy
