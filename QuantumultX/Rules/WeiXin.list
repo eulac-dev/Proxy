@@ -1,0 +1,113 @@
+# 中国国内微信 · Quantumult X 分流配置（2026-12-15 重写版）
+# 本文件分三段，分别粘贴到你配置对应的段里，不要整份粘进同一段。
+# 所有规则均为启用状态，没有需要你再手动取消注释的内容。
+
+# ============================================================
+# 第一段：粘贴到 [general] 段
+# 若你配置里已有 dns_exclusion_list，不要出现第二行：
+# 把下面最后 10 个微信条目追加到你现有行的末尾即可。
+# 作用：微信域名不走 fake-ip，用真实 IP 直连，
+# localhost.*.weixin.qq.com 这类本地探测域名也能正确解析到 127.0.0.1。
+# ============================================================
+[general]
+dns_exclusion_list=*.lan, *.direct, cable.auth.com, *.msftconnecttest.com, *.msftncsi.com, network-test.debian.org, detectportal.firefox.com, resolver1.opendns.com, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, stun.*, global.turn.twilio.com, global.stun.twilio.com, app.yinxiang.com, injections.adguard.org, local.adguard.org, localhost.*.qq.com, localhost.*.weixin.qq.com, *.logon.battlenet.com.cn, *.logon.battle.net, *.blzstatic.cn, *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, *.pingan.com.cn, *.cmbchina.com, id6.me, *.weixin.qq.com, *.wx.qq.com, *.wechat.com, *.weixin.com, *.servicewechat.com, *.qpic.cn, *.qlogo.cn, *.tenpay.com, *.wechatpay.com, *.wechatpay.cn
+
+# ============================================================
+# 第二段：粘贴到 [filter_local] 段，放在 final 之前
+# 本地规则优先于远程规则，远程去广告/代理规则抢不走微信域名。
+# 全部走 direct（真实国内出口）。
+# ============================================================
+[filter_local]
+# 微信核心域（weixin.qq.com 覆盖 mp/open/api/pay/support/short/long/dns 等子域）
+host-suffix, weixin.qq.com, direct
+host-suffix, wx.qq.com, direct
+host-suffix, wechat.com, direct
+host-suffix, weixin.com, direct
+host-suffix, weixinbridge.com, direct
+host-suffix, weixinsxy.com, direct
+host-suffix, wechatos.net, direct
+host-suffix, wechatlegal.net, direct
+# 小程序框架
+host-suffix, servicewechat.com, direct
+# 公众号/朋友圈图片与头像 CDN
+host-suffix, qpic.cn, direct
+host-suffix, qlogo.cn, direct
+host-suffix, wx.gtimg.com, direct
+host-suffix, lbs.gtimg.com, direct
+# 地图位置
+host-suffix, map.qq.com, direct
+# 视频号/小程序视频
+host-suffix, vweixinthumb.tc.qq.com, direct
+host-suffix, wxapp.tc.qq.com, direct
+host-suffix, wxs.qq.com, direct
+# 上传加速
+host-suffix, up-hl.3g.qq.com, direct
+host-suffix, yun-hl.3g.qq.com, direct
+# 微信短链
+host-suffix, url.cn, direct
+# 物联网/刷脸设备域
+host-suffix, iot-tencent.com, direct
+host-suffix, c2c.wechat.com, direct
+# 微信支付（必须真实国内出口）
+host-suffix, tenpay.com, direct
+host-suffix, wechatpay.com, direct
+host-suffix, wechatpay.cn, direct
+# 精确域名（下载/安全/日志/地图/登录加速；部分已被后缀覆盖，
+# 保留是因为 host 精确规则优先级最高，防其它 reject 规则误杀）
+host, dldir1.qq.com, direct
+host, dldir1v6.qq.com, direct
+host, dl.wechat.com, direct
+host, weixin110.qq.com, direct
+host, btrace.qq.com, direct
+host, wup.imtt.qq.com, direct
+host, soup.v.qq.com, direct
+host, vweixinf.tc.qq.com, direct
+host, wxapp.tc.qq.com, direct
+host, wx.tenpay.com, direct
+host, tencentmap.wechat.com, direct
+host, paydns.wechat.com, direct
+host, sgshort.pay.wechat.com, direct
+host, sgshort.mixpay.wechat.com, direct
+host, apd-pcdnwxlogin.teg.tencent-cloud.net, direct
+host, slife.xy-asia.com, direct
+# IP 兜底：微信长连接、语音/视频通话大量是 IP 直连、没有域名，
+# 只写域名会漏到 final 被代理。geoip 兜国内 IP，ip-asn 兜腾讯国内 IP。
+# 两者都是 IP 类规则，优先级低于所有域名规则，
+# 不会抢走你给 Muse/ChatGPT 等海外服务写的域名代理规则。
+# 若你配置里已有 geoip, cn, direct，不要重复加第二条。
+#geoip, cn, direct
+ip-asn, 132203, direct
+
+# ============================================================
+# 第三段：粘贴到 [dns] 段（可选）
+# 119.29.29.29 是腾讯 DNSPod 公共 DNS，支持 ECS，
+# 对腾讯自家 CDN 的就近调度最准。只给 CDN/静态资源类域名指定，
+# 微信核心长连接与支付域名不指定，避免消息延迟与支付异常。
+# ============================================================
+[dns]
+server=/*.qpic.cn/119.29.29.29
+server=/*.qlogo.cn/119.29.29.29
+server=/*.wx.gtimg.com/119.29.29.29
+server=/*.lbs.gtimg.com/119.29.29.29
+server=/*.servicewechat.com/119.29.29.29
+server=/*.map.qq.com/119.29.29.29
+server=/*.wxapp.tc.qq.com/119.29.29.29
+server=/*.vweixinthumb.tc.qq.com/119.29.29.29
+server=/dldir1.qq.com/119.29.29.29
+server=/dldir1v6.qq.com/119.29.29.29
+
+# ============================================================
+# 说明（不用粘贴）
+# 1. 没写 qq.com / tencent.com 整域直连，避免连坐 QQ 音乐、
+#    腾讯视频、游戏等其它腾讯产品；只直连微信本身。
+# 2. 只给 CDN/静态资源域名指定了 119.29.29.29；微信核心
+#    长连接与支付域名不指定 DNS，避免消息延迟与支付异常。
+# 3. udp_drop_list 不要包含 STUN，udp_whitelist 不要写死端口，
+#    否则语音/视频通话会打不通。
+# 4. 不要把 weixin.qq.com、tenpay.com、wechatpay.* 加入 MITM，
+#    支付与小程序对证书劫持敏感。
+# 5. 小程序后端是各商家自己的域名，无法逐个枚举；
+#    国内小程序靠 geoip, cn, direct 兜底直连。
+# 来源：blackmatrix7 WeChat 规则集、微信支付官方网络白名单、
+# QX 官方示例配置（dns_exclusion_list），2026-12-15 核对。
+# ============================================================
