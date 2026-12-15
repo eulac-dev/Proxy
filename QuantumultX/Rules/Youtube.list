@@ -1,0 +1,80 @@
+# YouTube · Quantumult X 分流规则
+# 整理日期：2026-12-15
+#
+# 用法：
+#   1. 把本文件粘贴到 QX 配置的 [filter_local] 段，放在 final 之前。
+#   2. 策略统一写的是内置 proxy，开箱可用；也可把 ", proxy" 批量
+#      替换成你自己的策略组名。建议单独建 YouTube 策略组，
+#      绑带宽足、地区固定的节点（见下）。
+#   3. Google 规则文件已去掉与本文件重复的条目，两份可同时
+#      导入、分别绑不同策略组。gvt1.com / gvt2.com 是 Google
+#      更新/缓存域，现只在本文件里，跟着 YouTube 策略组走；
+#      两组绑不同节点且介意下载出口的话，把这两条挪回
+#      Google 文件。
+#
+# 避坑说明：
+#   - 只写 youtube.com 只能开页面：视频流在 googlevideo.com，
+#     缩略图在 ytimg.com，头像在 ggpht.com，App 接口在
+#     youtubei.googleapis.com，漏一个就卡一个。
+#   - 各国域名 youtube.xx 不单独收录：App 和网页版默认走
+#     youtube.com，通配规则误伤面大，已移除；手动访问某国
+#     域名时落 final，需要可自行加 host-suffix 一条。
+#   - 地区判定看出口 IP：Premium 价格、可用内容、推荐语言
+#     都跟着节点地区走；节点被 Google 判定为 CN（俗称送中）
+#     时会出现无广告、推荐异常，换节点比改规则管用。
+#     自动测速来回切节点会让地区反复横跳，建议绑固定节点。
+#   - QUIC：YouTube 大量走 UDP 443。节点 UDP 不通或视频卡顿时，
+#     [general] 里加 udp_drop_list = 443 强制回退 TCP，
+#     通常更稳；不要用 fallback_udp_policy=direct 把 UDP 甩直连，
+#     那样视频流会直连失败或暴露真实 IP。
+#   - 广告和正片同域（youtube.com / googlevideo.com），
+#     域名规则去不了 YouTube 广告，reject 广告域只会让视频
+#     黑屏转圈；去广告靠 Premium 或专用复写，别在这里动手。
+#   - 登录走 accounts.google.com，已用精确域名补齐；
+#     若你同时导入了 Google 规则，这条与那边重复，无害。
+#   - 不要把 youtube.com / googlevideo.com 加入
+#     dns_exclusion_list 或指定 119.29.29.29 解析，
+#     靠 fake-ip + 节点远程解析绕开 DNS 污染。
+#
+# 来源（2026-12-15 核对）：
+#   - https://github.com/blackmatrix7/ios_rule_script （rule/QuantumultX/YouTube）
+#   - https://github.com/MetaCubeX/meta-rules-dat （geosite/classical/youtube.yaml）
+
+# ============================================================
+# 精确域名保底（默认启用）
+# ============================================================
+host, youtubei.googleapis.com, proxy
+host, yt3.googleusercontent.com, proxy
+host, accounts.google.com, proxy
+
+# ============================================================
+# 域名后缀（默认启用，全部走 proxy）
+# ============================================================
+host-suffix, youtube.com, proxy
+host-suffix, youtu.be, proxy
+host-suffix, yt.be, proxy
+host-suffix, ytimg.com, proxy
+host-suffix, googlevideo.com, proxy
+host-suffix, ggpht.com, proxy
+host-suffix, youtube-nocookie.com, proxy
+host-suffix, youtube.googleapis.com, proxy
+host-suffix, youtubeembeddedplayer.googleapis.com, proxy
+host-suffix, gvt1.com, proxy
+host-suffix, gvt2.com, proxy
+
+
+# ============================================================
+# Google Global Cache IP 段（默认启用）
+# 部分视频流直连这些 IP，没有域名，靠 IP 段捕获。
+# ============================================================
+ip-cidr, 172.110.32.0/21, proxy
+ip-cidr, 216.73.80.0/20, proxy
+ip6-cidr, 2620:120:e000::/40, proxy
+
+# ============================================================
+# 可选（默认注释）
+# keyword 会误伤含 youtube 字样的无关域名；user-agent 在
+# iOS HTTPS 下基本拿不到，意义不大。默认都不要开。
+# ============================================================
+# host-keyword, youtube, proxy
+# user-agent, *youtube*, proxy
