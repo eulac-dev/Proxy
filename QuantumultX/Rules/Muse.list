@@ -1,0 +1,100 @@
+# Meta Muse (muse.ai) · Quantumult X 分流规则
+# 整理日期：2026-12-15
+#
+# 用法：
+#   1. 把本文件全部内容粘贴到 QX 配置的 [filter_local] 段，放在 final 之前，
+#      并尽量排在通用 AI / Facebook / Meta 远程规则之前，避免被其它策略抢先命中。
+#      注意 QX 默认开启「分流匹配优化」，同类型规则之间仍按顺序匹配。
+#   2. 文件里策略统一写的是内置 proxy，即 QX 首页 proxy 当前选中的节点，
+#      开箱可用。更推荐：把所有 ", proxy" 批量替换成你自己的策略组名
+#      （例如 ", Muse"），并在 [policy] 里建一个只绑定单个固定节点的组：
+#        [policy]
+#        static=Muse, 你的节点名, direct
+#      不要用自动测速组，节点频繁跳变会导致 Muse 会话的出口 IP 不一致。
+#   3. 节点地区请选择你账号可正常使用 Muse 的地区，并长期固定同一个节点。
+#
+# 结构：
+#   一、Muse 核心域（默认启用）
+#   二、Meta 登录鉴权域（默认启用，精确域名，不劫持整个 facebook.com/meta.com）
+#   三、可选区（默认注释：Meta 全家桶 / 支付等，会连坐其它 Meta 产品）
+#
+# 来源（公开规则集交叉合并，2026-12-15 核对）：
+#   - https://github.com/qq2292228620-svg/Muse.Loon.rule （Muse 核心 4 域 + 鉴权版）
+#   - https://github.com/MetaCubeX/meta-rules-dat （meta.yaml 中的 Muse/Meta AI 域）
+#   - https://github.com/v2fly/domain-list-community （category-ai-!cn: muse.ai、metaaivm.com）
+#   - https://ruleset.isteed.cc/List/Source/AI.conf （META AI AND MUSE AI 段）
+#   - https://rules.aapls.com/RuleSet/Ai.list （Muse AI 段）
+#   - https://github.com/SynlenceLab/SynlenceRule （AI 合集中的 Muse 相关域）
+#   - https://github.com/Zerolost/VqssLs （Muse 规则集说明）
+
+# ============================================================
+# 一、Muse 核心域
+# ============================================================
+# 主站与子域：api.muse.ai、platform.muse.ai、gadgets.muse.ai 等
+host-suffix, muse.ai, proxy
+# 云端 VM：含 hatch.metaaivm.com 网关及每台 VM 的 *.metaaivm.com 主机名
+host-suffix, metaaivm.com, proxy
+# 用户附件 / 生成产物分发
+host-suffix, metaaiusercontent.com, proxy
+# 后端 API：hatch-api.meta.ai、agent.meta.ai、api.meta.ai、hatch.meta.ai 等
+host-suffix, meta.ai, proxy
+# 旧生产域（Chrome 扩展与多份规则集均收录 production.museai.com）
+host-suffix, museai.com, proxy
+# Chrome 扩展声明的站点域
+host, hatch.ecto1.ai, proxy
+host, hatch.club, proxy
+# 社区规则集收录的节点域
+host, node.hatch.one, proxy
+# Meta OHTTP 配置与中继（Fastly 边缘）
+host, meta-ohttp-config-prod.fastly-edge.com, proxy
+host, meta-ohttp-relay-prod.fastly-edge.com, proxy
+# 语音听写 WebSocket
+host, shortwave.facebook.com, proxy
+# VM 边缘入口（社区实测配置收录）
+host, edge-metaclaw.c10r.facebook.com, proxy
+host, edge-metaclaw-http.c10r.facebook.com, proxy
+host, ep7.facebook.com, proxy
+
+# ============================================================
+# 二、Meta 登录鉴权域（精确域名）
+# 登录、重登、年龄验证时与核心域走同一出口；不影响 facebook.com 主站其它流量。
+# 若你日常 Facebook/Instagram 固定走另一地区且出现冲突，可整段注释，
+# 改为仅在登录时临时切全局代理完成登录。
+# ============================================================
+host, auth.meta.com, proxy
+host, accounts.meta.com, proxy
+host, accountscenter.meta.com, proxy
+host, gateway.accountscenter.meta.com, proxy
+host, meta.graph.meta.com, proxy
+host, ar.graph.meta.com, proxy
+host, graph.facebook.com, proxy
+host, b-graph.facebook.com, proxy
+host, connect.facebook.net, proxy
+
+# ============================================================
+# 三、可选区（默认注释，按需逐条开启）
+# 下面这些会让对应 Meta 产品与 Muse 走同一节点（连坐），
+# 好处是登录态与静态资源出口完全一致，代价是 Facebook/Instagram/Quest 等
+# 也被绑到同一节点。图片加载异常或登录反复跳地区时再考虑开启。
+# ============================================================
+# host, www.facebook.com, proxy
+# host-suffix, facebook.com, proxy
+# host-suffix, fbcdn.net, proxy
+# host, fbcdn-a.akamaihd.net, proxy
+# host-suffix, meta.com, proxy
+# host-suffix, atmeta.com, proxy
+# host-suffix, llama.com, proxy
+# host-suffix, llamameta.net, proxy
+# host-suffix, instagram.com, proxy
+# host-suffix, ecto1.ai, proxy
+# 网页订阅付款（会连坐全网 Stripe 支付，日常不建议开；
+# 仅付款环节地区不一致时临时开启或临时切全局代理）
+# host-suffix, stripe.com, proxy
+
+# ============================================================
+# 附：与 UDP 的关系（写在 [general] 段，不是 filter 规则）
+# 若你的节点不支持 UDP 转发且配置了 fallback_udp_policy=direct，
+# 本应走代理的 UDP（如 QUIC）会改走直连，出口与 TCP 不一致。
+# 在意一致性时建议改为 fallback_udp_policy=reject（这也是 QX 默认值），
+# 或换用明确支持 UDP 转发（udp-relay=true）的节点。
+# ============================================================
