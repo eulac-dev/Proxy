@@ -1,0 +1,112 @@
+# TikTok · Quantumult X 分流规则
+# 整理日期：2026-12-15
+#
+# 用法：
+#   1. 把本文件粘贴到 QX 配置的 [filter_local] 段，放在 final 之前。
+#   2. 策略统一写的是内置 proxy，开箱可用；也可把 ", proxy" 批量
+#      替换成你自己的策略组名。必须绑固定地区节点：
+#      TikTok 按出口 IP 判定内容地区，自动测速切国家会让
+#      推荐流、直播、商城来回跳，还容易触发风控。
+#
+# 避坑说明（TikTok 是所有服务里地区判定最严的之一）：
+#   - 只写 tiktok.com 必半死：接口在 tiktokv.com / tik-tokapi.com，
+#     视频图片在 tiktokcdn*.com / muscdn.com / ibyteimg.com，
+#     静态资源在 ibytedtos.com，缺一类就刷不出或黑屏。
+#   - 代理通了仍可能打不开/无推荐：TikTok 还看 SIM 卡运营商
+#     国家码、系统地区/语言/时区、账号注册地区。国内 SIM
+#     在机时常见"网络连接失败"或被判回国内，这是 App 侧
+#     判定，分流规则改不了；社区做法是拔卡或飞行模式开 WiFi
+#     测试、系统地区语言与节点国家保持一致。
+#   - 节点国家决定你看到的内容池：想要美区内容就固定美区
+#     节点，换国家等于换一个 TikTok；账号地区与节点长期
+#     不一致容易限流。
+#   - snssdk.com / isnssdk.com / byteoversea.com 是字节海外
+#     SDK 共用域，写进来会让其他字节海外 App 也走同一策略；
+#     这是保 TikTok 接口完整的代价。CapCut/剪映国际版、
+#     Trae 等独立 App 放在可选区默认不开。
+#   - 不要把 TikTok 域名加入 dns_exclusion_list 或指定
+#     119.29.29.29 解析，靠 fake-ip + 节点远程解析。
+#   - 直播走 ttlivecdn 等实时通道，卡顿先查节点带宽和 UDP；
+#     不要用 fallback_udp_policy=direct 把 UDP 甩直连，
+#     出口不一致会被判地区异常。
+#   - host-keyword, tiktok 会误伤含 tiktok 字样的无关域名，
+#     放在可选区默认不开。
+#
+# 来源（2026-12-15 核对）：
+#   - https://github.com/blackmatrix7/ios_rule_script （rule/QuantumultX/TikTok）
+#   - https://github.com/MetaCubeX/meta-rules-dat （geosite/classical/tiktok.yaml）
+
+# ============================================================
+# 核心域名后缀（默认启用，全部走 proxy）
+# ============================================================
+host-suffix, tiktok.com, proxy
+host-suffix, tiktokv.com, proxy
+host-suffix, tiktokv.us, proxy
+host-suffix, tiktokv.eu, proxy
+host-suffix, tiktokvapp.com, proxy
+host-suffix, tiktokw.us, proxy
+host-suffix, tiktokw.eu, proxy
+host-suffix, tik-tokapi.com, proxy
+host-suffix, tiktokcdn.com, proxy
+host-suffix, tiktokcdn-us.com, proxy
+host-suffix, tiktokcdn-eu.com, proxy
+host-suffix, tiktokeu-cdn.com, proxy
+host-suffix, tiktokrow-cdn.com, proxy
+host-suffix, ttcdn-us.com, proxy
+host-suffix, ttlivecdn.com, proxy
+host-suffix, muscdn.com, proxy
+host-suffix, musical.ly, proxy
+host-suffix, ibyteimg.com, proxy
+host-suffix, ibytedtos.com, proxy
+host-suffix, tiktokd.net, proxy
+host-suffix, tiktokd.org, proxy
+host-suffix, tiktok-row.net, proxy
+host-suffix, ttoverseaus.net, proxy
+host-suffix, ttwstatic.com, proxy
+host-suffix, tiktokstaticb.com, proxy
+host-suffix, ttwebview.com, proxy
+host-suffix, tiktokmusic.app, proxy
+host-suffix, tiktokshop.com, proxy
+host-suffix, tiktokglobalshopv.com, proxy
+host-suffix, tiktok-minis.com, proxy
+host-suffix, tiktokminis.us, proxy
+
+# ============================================================
+# 字节海外 SDK / 基础设施（默认启用）
+# TikTok 接口与埋点依赖这些域；代价是其他字节海外 App
+# 也会走同一策略。
+# ============================================================
+host-suffix, byteoversea.com, proxy
+host-suffix, byteintlapi.com, proxy
+host-suffix, bytegecko-i18n.com, proxy
+host-suffix, bytedapm.com, proxy
+host-suffix, snssdk.com, proxy
+host-suffix, isnssdk.com, proxy
+host-suffix, ipstatp.com, proxy
+host-suffix, sgpstatp.com, proxy
+
+# ============================================================
+# CDN 回源精确/后缀域名（默认启用）
+# Akamai 回源域写精确后缀，不连坐整个 akamaized.net。
+# ============================================================
+host, p16-tiktokcdn-com.akamaized.net, proxy
+host, lf16-effectcdn.byteeffecttos-g.com, proxy
+host, lf16-pkgcdn.pitaya-clientai.com, proxy
+host-suffix, tiktokcdn.com.akamaized.net, proxy
+host-suffix, tiktokcdn.com.edgesuite.net, proxy
+host-suffix, tiktokcdn-us.com.edgesuite.net, proxy
+host-suffix, tiktokv.com.edgekey.net, proxy
+host-suffix, tiktokv.com.edgesuite.net, proxy
+
+# ============================================================
+# 可选（默认注释）
+# CapCut/Trae 是字节其他独立 App；keyword 误伤无关域名，慎开。
+# ============================================================
+# host-suffix, capcut.com, proxy
+# host-suffix, capcutapi.com, proxy
+# host-suffix, capcutapi.us, proxy
+# host-suffix, capcutstatic.com, proxy
+# host-suffix, trae.ai, proxy
+# host-suffix, marscode.com, proxy
+# host-keyword, tiktok, proxy
+# user-agent, TikTok*, proxy
