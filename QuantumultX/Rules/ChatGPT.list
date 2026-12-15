@@ -1,0 +1,132 @@
+# ChatGPT / OpenAI · Quantumult X 分流规则（重写版）
+# 整理日期：2026-12-15
+#
+# 用法：
+#   1. 全部粘贴到 QX 配置 [filter_local] 段，放在 final 之前，
+#      并排在通用 AI / Proxy 远程规则之前，避免被其它策略抢先命中。
+#   2. 策略统一写内置 proxy，开箱可用；更推荐批量替换成自己的
+#      策略组名，绑单个固定节点，不要用自动测速组：主站、登录、
+#      人机验证、付款若出口 IP 不一致，会触发验证循环或地区异常。
+#      节点选 ChatGPT 支持地区，机房 IP 被风控时换节点比改规则管用。
+#   3. 不要把 chatgpt.com / openai.com 加入 dns_exclusion_list，
+#      也不要指定国内 DNS 解析，靠 fake-ip + 节点远程解析绕污染。
+#   4. 语音走 UDP：节点需支持 UDP 转发；fallback_udp_policy=direct
+#      会把语音 UDP 甩去直连导致失败，应删除或改回默认 reject。
+#   5. 不要对 chatgpt.com / openai.com 做 MITM，证书校验会断连。
+#
+# 结构：一核心域 二CDN边缘 三语音 四验证与付款 五遥测 六可选
+# 来源（2026-12-15 核对）：MetaCubeX geosite openai、v2fly
+# domain-list-community data/openai、blackmatrix7 QX OpenAI、
+# zfdang clash-ruleset-ai-providers（Voice IP 出处为 OpenAI
+# 官方 https://openai.com/chatgpt-voice.json）。
+
+# ============================================================
+# 一、OpenAI 自有核心域
+# openai.com 覆盖 api/auth/platform/pay/help/status 等子域，
+# chatgpt.com 覆盖网页、App 后端、ws 长连接、voice 等子域。
+# ============================================================
+host-suffix, chatgpt.com, proxy
+host-suffix, openai.com, proxy
+host-suffix, oaistatic.com, proxy
+host-suffix, oaiusercontent.com, proxy
+host-suffix, oaistatsig.com, proxy
+host-suffix, chat.com, proxy
+host-suffix, chatgpt.site, proxy
+host-suffix, sora.com, proxy
+host-suffix, searchgpt.com, proxy
+host-suffix, crixet.com, proxy
+host-suffix, openai.org, proxy
+host-suffix, openaimerge.com, proxy
+
+# ============================================================
+# 二、CDN / API 边缘域（精确域名，不连坐共享 CDN）
+# ============================================================
+host-suffix, openai.com.cdn.cloudflare.net, proxy
+host-suffix, chat.openai.com.cdn.cloudflare.net, proxy
+host, openaiapi-site.azureedge.net, proxy
+host, openaiassets.blob.core.windows.net, proxy
+host, openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net, proxy
+host, openaicom.imgix.net, proxy
+host, openaicomproductionae4b.blob.core.windows.net, proxy
+host, production-openaicom-storage.azureedge.net, proxy
+host-wildcard, chatgpt-async-webps-prod-*.webpubsub.azure.com, proxy
+
+# ============================================================
+# 三、语音（LiveKit + OpenAI 官方 Voice IP）
+# 语音优先 UDP 3478，节点不支持 UDP 时回退 TCP 443。
+# Voice IP 为官方公布的出口段，会随时间变化；语音异常时
+# 先看 QX 请求记录里实际命中的 IP，再决定是否更新本段。
+# ============================================================
+host-suffix, chatgpt.livekit.cloud, proxy
+host-suffix, host.livekit.cloud, proxy
+host-suffix, turn.livekit.cloud, proxy
+ip-cidr, 102.37.57.54/32, proxy
+ip-cidr, 13.71.25.29/32, proxy
+ip-cidr, 135.220.40.201/32, proxy
+ip-cidr, 172.203.39.49/32, proxy
+ip-cidr, 172.207.173.200/32, proxy
+ip-cidr, 172.214.226.198/32, proxy
+ip-cidr, 191.233.251.27/32, proxy
+ip-cidr, 20.162.96.163/32, proxy
+ip-cidr, 20.168.48.117/32, proxy
+ip-cidr, 20.184.36.134/32, proxy
+ip-cidr, 20.203.144.245/32, proxy
+ip-cidr, 20.74.221.21/32, proxy
+ip-cidr, 4.151.200.38/32, proxy
+ip-cidr, 4.155.146.196/32, proxy
+ip-cidr, 4.197.172.116/32, proxy
+ip-cidr, 4.217.235.100/32, proxy
+ip-cidr, 4.245.198.13/32, proxy
+ip-cidr, 40.118.236.137/32, proxy
+ip-cidr, 51.4.112.173/32, proxy
+ip-cidr, 52.143.181.161/32, proxy
+ip-cidr, 68.155.152.41/32, proxy
+ip-cidr, 72.146.20.246/32, proxy
+ip-cidr, 74.248.148.7/32, proxy
+
+# ============================================================
+# 四、人机验证与付款（精确域名，必须与主站同出口）
+# 登录走 auth.openai.com 已被核心域覆盖，不需要代理整个
+# auth0.com；付款只开 Stripe 的精确子域，不连坐 stripe.com。
+# ============================================================
+host, openai-api.arkoselabs.com, proxy
+host, client-api.arkoselabs.com, proxy
+host, challenges.cloudflare.com, proxy
+host, checkout.stripe.com, proxy
+host, js.stripe.com, proxy
+host, m.stripe.network, proxy
+host, q.stripe.com, proxy
+
+# ============================================================
+# 五、遥测与功能开关（精确域名，与主站同出口防风控分裂）
+# ============================================================
+host, browser-intake-datadoghq.com, proxy
+host, o207216.ingest.sentry.io, proxy
+host, o207216.ingest.us.sentry.io, proxy
+host, o33249.ingest.sentry.io, proxy
+host, o33249.ingest.us.sentry.io, proxy
+host, openai.qualtrics.com, proxy
+host, static.cloudflareinsights.com, proxy
+host, api.statsig.com, proxy
+host, events.statsigapi.net, proxy
+
+# ============================================================
+# 六、可选区（默认注释，宽泛第三方域，会连坐其它网站）
+# 登录/付款/客服环节异常时再逐条临时开启，日常不要整段启用。
+# ai.com 是历史跳转域，现行权威清单已不收录。
+# ============================================================
+# host-suffix, auth0.com, proxy
+# host-suffix, stripe.com, proxy
+# host-suffix, checkout.com, proxy
+# host-suffix, sentry.io, proxy
+# host-suffix, segment.io, proxy
+# host-suffix, intercom.io, proxy
+# host-suffix, intercomcdn.com, proxy
+# host-suffix, algolia.net, proxy
+# host-suffix, launchdarkly.com, proxy
+# host-suffix, identrust.com, proxy
+# host-suffix, observeit.net, proxy
+# host-suffix, featuregates.org, proxy
+# host-suffix, openai.azure.com, proxy
+# host-suffix, ai.com, proxy
+# host-keyword, openai, proxy
