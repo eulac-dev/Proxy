@@ -1,0 +1,82 @@
+# Telegram · Quantumult X 分流规则
+# 整理日期：2026-12-15
+#
+# 用法：
+#   1. 把本文件粘贴到 QX 配置的 [filter_local] 段，放在 final 之前；
+#      若你配置里有 geoip, cn, direct，把本文件放在它上面，
+#      确保 Telegram 的 IP 段先命中 proxy。
+#   2. 策略统一写的是内置 proxy，开箱可用；也可把 ", proxy" 批量
+#      替换成你自己的策略组名。建议单独建一个 Telegram 策略组，
+#      绑延迟低且支持 UDP 的节点（见下）。
+#
+# 避坑说明：
+#   - Telegram 客户端走 MTProto 协议、直连数据中心 IP，
+#     很多连接根本没有域名，只写域名规则必然漏流量，
+#     表现为消息转圈、图片刷不出。所以下面 IP 段和 ASN 才是关键，
+#     IP 段取自 Telegram 官方公布的 CIDR 列表。
+#   - 语音/视频通话走 UDP：节点必须支持 UDP 转发（节点带 U 标记 /
+#     udp-relay=true）。若你的 fallback_udp_policy=direct，
+#     通话 UDP 会被甩去直连，而 Telegram 服务器 IP 国内直连不通，
+#     通话就会失败；要么换支持 UDP 的节点，要么把该项改回 reject
+#     并确认节点 UDP 可用。
+#   - [general] 里不要有 udp_whitelist 限制端口，
+#     udp_drop_list 里不要加 STUN，否则通话同样失败。
+#   - 不要在 Telegram App 内再填 MTProto 代理和 QX 叠加，
+#     双重代理只会更慢、更容易断，二选一即可。
+#   - 消息推送走苹果 APNs，不在 Telegram 规则范围内；
+#     收不到推送先查系统通知权限，别改这里。
+#   - 登录收不到短信验证码是运营商/账号风控问题，不是分流问题。
+#
+# 来源（2026-12-15 核对）：
+#   - https://core.telegram.org/resources/cidr.txt （官方 IP 段）
+#   - https://github.com/blackmatrix7/ios_rule_script （rule/QuantumultX/Telegram）
+#   - https://github.com/MetaCubeX/meta-rules-dat （geosite/classical/telegram.yaml）
+
+# ============================================================
+# 域名（默认启用，全部走 proxy）
+# telegram.org 覆盖 web / api / core / desktop 等子域；
+# telesco.pe 是图片/媒体 CDN，漏了它图片视频刷不出来。
+# ============================================================
+host-suffix, telegram.org, proxy
+host-suffix, telegram.me, proxy
+host-suffix, telegram-cdn.org, proxy
+host-suffix, cdn-telegram.org, proxy
+host-suffix, telegramdownload.com, proxy
+host-suffix, t.me, proxy
+host-suffix, tx.me, proxy
+host-suffix, telegra.ph, proxy
+host-suffix, legra.ph, proxy
+host-suffix, graph.org, proxy
+host-suffix, telesco.pe, proxy
+host-suffix, tdesktop.com, proxy
+host-suffix, iturrit.com, proxy
+
+# ============================================================
+# 数据中心 IP 段（默认启用，官方 CIDR + 社区补充）
+# 客户端直连这些 IP，没有域名，这部分不能删。
+# ============================================================
+ip-cidr, 91.108.4.0/22, proxy
+ip-cidr, 91.108.8.0/22, proxy
+ip-cidr, 91.108.12.0/22, proxy
+ip-cidr, 91.108.16.0/22, proxy
+ip-cidr, 91.108.20.0/22, proxy
+ip-cidr, 91.108.56.0/22, proxy
+ip-cidr, 91.105.192.0/23, proxy
+ip-cidr, 149.154.160.0/20, proxy
+ip-cidr, 185.76.151.0/24, proxy
+ip-cidr, 109.239.140.0/24, proxy
+ip6-cidr, 2001:67c:4e8::/48, proxy
+ip6-cidr, 2001:b28:f23c::/48, proxy
+ip6-cidr, 2001:b28:f23d::/48, proxy
+ip6-cidr, 2001:b28:f23f::/48, proxy
+ip6-cidr, 2a0a:f280::/32, proxy
+
+# ============================================================
+# ASN 兜底（默认启用）
+# 官方 IP 段之外的 Telegram 自有网络靠 ASN 捕获。
+# ============================================================
+ip-asn, 44907, proxy
+ip-asn, 59930, proxy
+ip-asn, 62014, proxy
+ip-asn, 62041, proxy
+ip-asn, 211157, proxy
