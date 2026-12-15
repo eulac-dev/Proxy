@@ -1,0 +1,162 @@
+# Google 全家桶 · Quantumult X 分流规则
+# 整理日期：2026-12-15
+#
+# 用法：
+#   1. 把本文件粘贴到 QX 配置的 [filter_local] 段，放在 final 之前。
+#   2. 策略统一写的是内置 proxy，开箱可用；也可把 ", proxy" 批量
+#      替换成你自己的策略组名。建议单独建 Google 策略组绑固定节点：
+#      Gemini、YouTube Premium、Google Play 的地区都按出口 IP 判定，
+#      自动测速来回切节点会让地区反复横跳、触发账号风控。
+#      注意 Gemini 网页版/API/App 三份地区名单不同，香港节点
+#      网页版可用但 API、AI Studio 和 iOS 版 App 不可用，
+#      要用全套就选美/日/新/台等支持区节点。
+#
+# 避坑说明：
+#   - 本文件是精选完整版（核心服务全覆盖），没有照抄社区 711 条的
+#     全量清单：那里面大量是各国 google.xx 域名、博客和已关停服务，
+#     还混着广告/统计域名。广告域（doubleclick、googlesyndication、
+#     google-analytics 等）故意不写进启用区，留给你的去广告规则
+#     reject；把它们 proxy 了等于把广告放行。
+#   - 不要把 google.com 等加入 dns_exclusion_list，也不要给它们
+#     指定 119.29.29.29 解析：Google 域名在国内有 DNS 污染，
+#     要靠 fake-ip + 节点远程解析。
+#   - QUIC：Google 服务大量走 UDP 443。节点 UDP 不通时，
+#     [general] 里加 udp_drop_list = 443 可强制回退 TCP，
+#     通常比 fallback_udp_policy=direct 把 UDP 甩去直连更稳，
+#     后者还会暴露真实 IP、让地区判定分裂。
+#   - appspot.com / run.app / web.app / firebaseio.com 是用户应用
+#     托管域，写进来会让大量第三方 App 的后端也走代理；
+#     这是保 Firebase 推送/登录完整的代价，介意可删这四条。
+#   - dl.google.com、update.googleapis.com 等下载域在国内常可
+#     直连且速度不错，文件末尾有可选直连例外（精确 host 规则
+#     优先级高于后缀规则，开启后不影响其它 Google 流量）。
+#   - FCM 推送走 mtalk.google.com，已用精确 host 规则保底，
+#     避免被其它 reject 规则误杀导致安卓推送延迟。
+#
+# 来源（2026-12-15 核对）：
+#   - https://github.com/blackmatrix7/ios_rule_script （rule/QuantumultX/Google）
+#   - https://github.com/MetaCubeX/meta-rules-dat （geosite/classical/google.yaml）
+
+# ============================================================
+# 精确域名保底（默认启用）
+# ============================================================
+host, mtalk.google.com, proxy
+host, fonts.googleapis.com, proxy
+host, fonts.gstatic.com, proxy
+host, translate.googleapis.com, proxy
+host, safebrowsing.googleapis.com, proxy
+host, clientservices.googleapis.com, proxy
+host, redirector.gvt1.com, proxy
+host, lens.l.google.com, proxy
+
+# ============================================================
+# 服务域名后缀（默认启用，全部走 proxy）
+# google.com 已覆盖 accounts/mail/drive/docs/gemini/meet/play
+# 等全部子域，googleapis.com 覆盖各服务 API，gstatic.com 与
+# googleusercontent.com / ggpht.com 是静态资源与头像/图片域。
+# ============================================================
+host-suffix, google.com, proxy
+host-suffix, googleapis.com, proxy
+host-suffix, gstatic.com, proxy
+host-suffix, googleusercontent.com, proxy
+host-suffix, googlesource.com, proxy
+host-suffix, gmail.com, proxy
+host-suffix, googlemail.com, proxy
+host-suffix, g.co, proxy
+host-suffix, goo.gl, proxy
+host-suffix, g.page, proxy
+host-suffix, g.dev, proxy
+host-suffix, google.dev, proxy
+host-suffix, goog, proxy
+host-suffix, gle, proxy
+host-suffix, android.com, proxy
+host-suffix, androidtv.com, proxy
+host-suffix, gvt3.com, proxy
+host-suffix, 1e100.net, proxy
+host-suffix, deepmind.com, proxy
+host-suffix, kaggle.com, proxy
+host-suffix, kaggleusercontent.com, proxy
+host-suffix, ai.studio, proxy
+host-suffix, googlecloud.com, proxy
+host-suffix, firebaseio.com, proxy
+host-suffix, firebaseapp.com, proxy
+host-suffix, firebase.com, proxy
+host-suffix, crashlytics.com, proxy
+host-suffix, appspot.com, proxy
+host-suffix, run.app, proxy
+host-suffix, cloudfunctions.net, proxy
+host-suffix, web.app, proxy
+host-suffix, gcr.io, proxy
+host-suffix, pkg.dev, proxy
+host-suffix, tensorboard.dev, proxy
+host-suffix, ampproject.org, proxy
+host-suffix, ampproject.net, proxy
+host-suffix, amp.dev, proxy
+host-suffix, blogger.com, proxy
+host-suffix, blogspot.com, proxy
+host-suffix, feedburner.com, proxy
+host-suffix, chrome.com, proxy
+host-suffix, chromium.org, proxy
+host-suffix, google.org, proxy
+host-suffix, google.net, proxy
+host-suffix, google.info, proxy
+host-suffix, google.biz, proxy
+host-suffix, google.cn, proxy
+host-suffix, g.cn, proxy
+host-suffix, google.com.hk, proxy
+host-suffix, google.com.tw, proxy
+host-suffix, google.co.jp, proxy
+host-suffix, google.co.kr, proxy
+host-suffix, google.com.sg, proxy
+host-suffix, google.co.uk, proxy
+host-suffix, google.de, proxy
+host-suffix, google.fr, proxy
+host-suffix, google.ca, proxy
+host-suffix, google.com.au, proxy
+host-suffix, withgoogle.com, proxy
+host-suffix, thinkwithgoogle.com, proxy
+host-suffix, grow.google, proxy
+host-suffix, blog.google, proxy
+host-suffix, about.google, proxy
+host-suffix, safety.google, proxy
+host-suffix, support.google, proxy
+host-suffix, gmodules.com, proxy
+host-suffix, googlecode.com, proxy
+host-suffix, googlegroups.com, proxy
+host-suffix, googlebooks.com, proxy
+host-suffix, googlescholar.com, proxy
+host-suffix, nest.com, proxy
+host-suffix, fitbit.com, proxy
+host-suffix, waze.com, proxy
+host-suffix, waymo.com, proxy
+host-suffix, recaptcha.net, proxy
+host-suffix, recaptcha.com, proxy
+host-suffix, googleadservices.com, proxy
+host-suffix, googleapis.cn, proxy
+host-suffix, gstatic.cn, proxy
+host-suffix, googlefonts.cn, proxy
+host-suffix, pki.goog, proxy
+host-suffix, o-o.preferred.goog, proxy
+
+# ============================================================
+# 可选：国内可直连的下载域例外（默认注释）
+# 开启后 Chrome/Play 下载走直连，可能更快；若直连失败再关掉。
+# 配套的 [dns] 写法（粘贴到 [dns] 段，不是这里）：
+#   server=/dl.google.com/119.29.29.29
+#   server=/dl.l.google.com/119.29.29.29
+#   server=/update.googleapis.com/119.29.29.29
+# ============================================================
+# host, dl.google.com, direct
+# host, dl.l.google.com, direct
+# host, update.googleapis.com, direct
+
+# ============================================================
+# 可选：广告/统计域名（默认注释，强烈建议不要开启）
+# 开启等于把广告放行走代理；正常应由去广告规则 reject。
+# ============================================================
+# host-suffix, doubleclick.net, proxy
+# host-suffix, googlesyndication.com, proxy
+# host-suffix, google-analytics.com, proxy
+# host-suffix, googletagmanager.com, proxy
+# host-suffix, admob.com, proxy
+# host-suffix, app-measurement.com, proxy
