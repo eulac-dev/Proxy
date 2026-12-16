@@ -1,0 +1,398 @@
+# 海外 AI 软件全家桶 · Quantumult X 代理分流规则
+# 整理日期：2026-12-16
+# 范围：市面主流海外 AI 软件（对话、API、编程、图像、视频、
+# 音频、搜索、办公），明确排除中国 AI 软件：DeepSeek、通义
+# 千问、Kimi、智谱 GLM、豆包、文心一言、MiniMax、可灵、
+# 海螺、Manus、Dify、Trae 等均不在本文件内，落你的 final。
+#
+# 用法：
+#   1. 全部粘贴到 QX [filter_local] 段，放在 final 之前，
+#      并排在通用 Proxy / GEOIP 远程规则之前。
+#   2. 策略统一写内置 proxy；强烈推荐批量替换成自己的
+#      AI 策略组名，绑单个固定节点（美/日/新等支持区），
+#      不要自动测速：ChatGPT、Claude、Gemini、Grok 都按
+#      出口 IP 判地区与风控，出口跳动会触发验证循环、
+#      地区不可用或账号风控。不同服务地区名单不同，
+#      如 Gemini API/iOS 版不支持香港节点。
+#   3. 不要把这些域名加入 dns_exclusion_list，也不要指定
+#      国内 DNS 解析，靠 fake-ip + 节点远程解析绕污染。
+#   4. 语音类（ChatGPT Voice）走 UDP：节点需支持 UDP；
+#      fallback_udp_policy=direct 会把 UDP 甩直连而失败，
+#      应删除或改回默认 reject。
+#   5. 不要对 chatgpt.com / claude.ai / gemini.google.com
+#      做 MITM，证书校验会断连。
+#   6. 与已有单项文件的关系：本文件已包含 ChatGPT、Muse、
+#      Google AI、Grok 的规则，与 chatgpt-qx.list、
+#      muse-qx.list、google-qx.list、x-twitter-qx.list
+#      二选一使用，不要叠加导入造成重复。
+#   7. 共享域处理：Google 段含 google.com / googleapis.com
+#      等后缀，会连带全部 Google 服务走 AI 策略组；若已用
+#      Google 单项文件且想分开绑组，删本文件第三段的
+#      google.com、googleapis.com、gstatic.com、
+#      googleusercontent.com 四条即可。Microsoft 段同理。
+#   8. “市面所有”只能按当前主流清单核对（Sukka AIGC、
+#      OverseasAI 2026-12-12、MetaCubeX、v2fly 等），
+#      域名会轮换、新服务会冒出，无法保证永久全覆盖；
+#      某功能不通时看 QX 请求记录，把落 final 的域名补进来。
+#
+# 可选区在文件末尾：auth0.com、stripe.com 等宽泛第三方域
+# 默认注释，开启会连坐所有使用这些服务的网站。
+
+
+# ============================================================
+# 一、OpenAI / ChatGPT / Sora / Codex
+# ============================================================
+host-suffix, chatgpt.com, proxy
+host-suffix, openai.com, proxy
+host-suffix, oaistatic.com, proxy
+host-suffix, oaiusercontent.com, proxy
+host-suffix, oaistatsig.com, proxy
+host-suffix, chat.com, proxy
+host-suffix, chatgpt.site, proxy
+host-suffix, sora.com, proxy
+host-suffix, searchgpt.com, proxy
+host-suffix, crixet.com, proxy
+host-suffix, openai.org, proxy
+host-suffix, openaimerge.com, proxy
+host-suffix, openai.com.cdn.cloudflare.net, proxy
+host-suffix, chat.openai.com.cdn.cloudflare.net, proxy
+host-suffix, chatgpt.livekit.cloud, proxy
+host-suffix, host.livekit.cloud, proxy
+host-suffix, turn.livekit.cloud, proxy
+host, openaiapi-site.azureedge.net, proxy
+host, openaiassets.blob.core.windows.net, proxy
+host, openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net, proxy
+host, openaicom.imgix.net, proxy
+host, openaicomproductionae4b.blob.core.windows.net, proxy
+host, production-openaicom-storage.azureedge.net, proxy
+host, openai-api.arkoselabs.com, proxy
+host, client-api.arkoselabs.com, proxy
+host, challenges.cloudflare.com, proxy
+host, checkout.stripe.com, proxy
+host, js.stripe.com, proxy
+host, m.stripe.network, proxy
+host, q.stripe.com, proxy
+host, browser-intake-datadoghq.com, proxy
+host, o207216.ingest.sentry.io, proxy
+host, o207216.ingest.us.sentry.io, proxy
+host, o33249.ingest.sentry.io, proxy
+host, o33249.ingest.us.sentry.io, proxy
+host, openai.qualtrics.com, proxy
+host, static.cloudflareinsights.com, proxy
+host, api.statsig.com, proxy
+host, events.statsigapi.net, proxy
+host-wildcard, chatgpt-async-webps-prod-*.webpubsub.azure.com, proxy
+ip-cidr, 102.37.57.54/32, proxy
+ip-cidr, 13.71.25.29/32, proxy
+ip-cidr, 135.220.40.201/32, proxy
+ip-cidr, 172.203.39.49/32, proxy
+ip-cidr, 172.207.173.200/32, proxy
+ip-cidr, 172.214.226.198/32, proxy
+ip-cidr, 191.233.251.27/32, proxy
+ip-cidr, 20.162.96.163/32, proxy
+ip-cidr, 20.168.48.117/32, proxy
+ip-cidr, 20.184.36.134/32, proxy
+ip-cidr, 20.203.144.245/32, proxy
+ip-cidr, 20.74.221.21/32, proxy
+ip-cidr, 4.151.200.38/32, proxy
+ip-cidr, 4.155.146.196/32, proxy
+ip-cidr, 4.197.172.116/32, proxy
+ip-cidr, 4.217.235.100/32, proxy
+ip-cidr, 4.245.198.13/32, proxy
+ip-cidr, 40.118.236.137/32, proxy
+ip-cidr, 51.4.112.173/32, proxy
+ip-cidr, 52.143.181.161/32, proxy
+ip-cidr, 68.155.152.41/32, proxy
+ip-cidr, 72.146.20.246/32, proxy
+ip-cidr, 74.248.148.7/32, proxy
+
+# ============================================================
+# 二、Anthropic / Claude
+# ============================================================
+host-suffix, anthropic.com, proxy
+host-suffix, claude.ai, proxy
+host-suffix, claude.com, proxy
+host-suffix, claude.dev, proxy
+host-suffix, claude.site, proxy
+host-suffix, claudeusercontent.com, proxy
+host-suffix, claudemcpclient.com, proxy
+host, bridge.claudeusercontent.com, proxy
+host, clau.de, proxy
+host, cdn.usefathom.com, proxy
+host, servd-anthropic-website.b-cdn.net, proxy
+
+# ============================================================
+# 三、Google AI（Gemini / AI Studio / NotebookLM / Jules）
+# ============================================================
+host-suffix, gemini.google.com, proxy
+host-suffix, gemini.google, proxy
+host-suffix, bard.google.com, proxy
+host-suffix, aistudio.google.com, proxy
+host-suffix, makersuite.google.com, proxy
+host-suffix, notebooklm.google.com, proxy
+host-suffix, jules.google.com, proxy
+host-suffix, deepmind.com, proxy
+host-suffix, deepmind.google, proxy
+host-suffix, generativeai.google, proxy
+host-suffix, g.ai, proxy
+host-suffix, google.com, proxy
+host-suffix, googleapis.com, proxy
+host-suffix, gstatic.com, proxy
+host-suffix, googleusercontent.com, proxy
+host, ai.google.dev, proxy
+host, aisandbox-pa.googleapis.com, proxy
+host, robinfrontend-pa.googleapis.com, proxy
+host, generativelanguage.googleapis.com, proxy
+host, alkalicore-pa.clients6.google.com, proxy
+host, alkalimakersuite-pa.clients6.google.com, proxy
+host, antigravity-pa.googleapis.com, proxy
+host, antigravity.googleapis.com, proxy
+host, aicode.googleapis.com, proxy
+host, aida.googleapis.com, proxy
+host, geminiweb-pa.clients.google.com, proxy
+host, geminiweb-pa.clients6.google.com, proxy
+host, gemini.gstatic.com, proxy
+host, proactivebackend-pa.googleapis.com, proxy
+host, geller-pa.googleapis.com, proxy
+host, colab.google.com, proxy
+host, colab.research.google.com, proxy
+
+# ============================================================
+# 四、xAI Grok / Groq
+# ============================================================
+host-suffix, grok.com, proxy
+host-suffix, x.ai, proxy
+host-suffix, grokipedia.com, proxy
+host-suffix, groksupport.com, proxy
+host-suffix, grokusercontent.com, proxy
+host-suffix, groktpcontent.com, proxy
+host-suffix, grok-sandbox.com, proxy
+host-suffix, groq.com, proxy
+host, grok.x.com, proxy
+host, xai.chronosphere.io, proxy
+
+# ============================================================
+# 五、Meta AI / Muse
+# ============================================================
+host-suffix, muse.ai, proxy
+host-suffix, metaaivm.com, proxy
+host-suffix, metaaiusercontent.com, proxy
+host-suffix, meta.ai, proxy
+host-suffix, museai.com, proxy
+host, hatch.ecto1.ai, proxy
+host, hatch.club, proxy
+host, node.hatch.one, proxy
+host, meta-ohttp-config-prod.fastly-edge.com, proxy
+host, meta-ohttp-relay-prod.fastly-edge.com, proxy
+host, shortwave.facebook.com, proxy
+host, edge-metaclaw.c10r.facebook.com, proxy
+host, edge-metaclaw-http.c10r.facebook.com, proxy
+host, ep7.facebook.com, proxy
+host, auth.meta.com, proxy
+host, accounts.meta.com, proxy
+host, accountscenter.meta.com, proxy
+host, gateway.accountscenter.meta.com, proxy
+host, meta.graph.meta.com, proxy
+host, ar.graph.meta.com, proxy
+host, graph.facebook.com, proxy
+host, b-graph.facebook.com, proxy
+host, connect.facebook.net, proxy
+
+# ============================================================
+# 六、Microsoft Copilot / Azure AI
+# ============================================================
+host-suffix, copilot.microsoft.com, proxy
+host-suffix, microsoft.com, proxy
+host-suffix, msn.com, proxy
+host-suffix, bing.com, proxy
+host-suffix, azure.com, proxy
+host, api.msn.com, proxy
+host, assets.msn.com, proxy
+host, copilot.microsoft.com, proxy
+host, sydney.bing.com, proxy
+host, www.bing.com, proxy
+
+# ============================================================
+# 七、搜索与研究型 AI
+# ============================================================
+host-suffix, perplexity.ai, proxy
+host-suffix, perplexity.com, proxy
+host-suffix, pplx.ai, proxy
+host-suffix, you.com, proxy
+host-suffix, phind.com, proxy
+host-suffix, elicit.com, proxy
+host-suffix, consensus.app, proxy
+host-suffix, scite.ai, proxy
+host-suffix, semanticscholar.org, proxy
+host, pplx-res.cloudinary.com, proxy
+
+# ============================================================
+# 八、模型 API 平台与聚合
+# ============================================================
+host-suffix, mistral.ai, proxy
+host-suffix, cohere.com, proxy
+host-suffix, cohere.ai, proxy
+host-suffix, together.ai, proxy
+host-suffix, together.xyz, proxy
+host-suffix, replicate.com, proxy
+host-suffix, replicate.delivery, proxy
+host-suffix, openrouter.ai, proxy
+host-suffix, huggingface.co, proxy
+host-suffix, hf.co, proxy
+host-suffix, poe.com, proxy
+host-suffix, character.ai, proxy
+host-suffix, pi.ai, proxy
+host-suffix, inflection.ai, proxy
+host-suffix, ai21.com, proxy
+host-suffix, aleph-alpha.com, proxy
+host-suffix, deepinfra.com, proxy
+host-suffix, fireworks.ai, proxy
+host-suffix, novita.ai, proxy
+host-suffix, fal.ai, proxy
+host-suffix, fal.run, proxy
+host-suffix, modal.com, proxy
+host-suffix, baseten.co, proxy
+host-suffix, anyscale.com, proxy
+host, gateway.ai.cloudflare.com, proxy
+host, api.cloudflare.com, proxy
+host, api.ngc.nvidia.com, proxy
+host, api.nvidia.com, proxy
+
+# ============================================================
+# 九、AI 编程
+# ============================================================
+host-suffix, cursor.com, proxy
+host-suffix, cursor.sh, proxy
+host-suffix, windsurf.com, proxy
+host-suffix, codeium.com, proxy
+host-suffix, githubcopilot.com, proxy
+host-suffix, jetbrains.ai, proxy
+host-suffix, grazie.ai, proxy
+host-suffix, tabnine.com, proxy
+host-suffix, replit.com, proxy
+host-suffix, replit.dev, proxy
+host-suffix, repl.co, proxy
+host-suffix, v0.dev, proxy
+host-suffix, vercel.com, proxy
+host-suffix, bolt.new, proxy
+host-suffix, lovable.dev, proxy
+host-suffix, sourcegraph.com, proxy
+host-suffix, continue.dev, proxy
+host-suffix, greptile.com, proxy
+host-suffix, augmentcode.com, proxy
+host-suffix, cline.bot, proxy
+host-suffix, roocode.com, proxy
+host-suffix, kiro.dev, proxy
+host, api.githubcopilot.com, proxy
+host, api.jetbrains.ai, proxy
+host, auth.grazie.ai, proxy
+host, grazie.aws.intellij.net, proxy
+host, aws-language-servers.us-east-1.amazonaws.com, proxy
+host, aws-toolkit-language-servers.amazonaws.com, proxy
+host, client-telemetry.us-east-1.amazonaws.com, proxy
+
+# ============================================================
+# 十、图像 / 视频生成
+# ============================================================
+host-suffix, midjourney.com, proxy
+host-suffix, runwayml.com, proxy
+host-suffix, runway.com, proxy
+host-suffix, pika.art, proxy
+host-suffix, lumalabs.ai, proxy
+host-suffix, dreammachine.ai, proxy
+host-suffix, stability.ai, proxy
+host-suffix, stabilityai.com, proxy
+host-suffix, ideogram.ai, proxy
+host-suffix, leonardo.ai, proxy
+host-suffix, civitai.com, proxy
+host-suffix, krea.ai, proxy
+host-suffix, recraft.ai, proxy
+host-suffix, higgsfield.ai, proxy
+host-suffix, heygen.com, proxy
+host-suffix, synthesia.io, proxy
+host-suffix, d-id.com, proxy
+host-suffix, veed.io, proxy
+host-suffix, pika.style, proxy
+host-suffix, magnific.ai, proxy
+host-suffix, freepik.com, proxy
+host-suffix, blackforestlabs.ai, proxy
+host-suffix, bfl.ai, proxy
+host-suffix, flux.ai, proxy
+host-suffix, reve.art, proxy
+
+# ============================================================
+# 十一、音频 / 语音 / 音乐
+# ============================================================
+host-suffix, elevenlabs.io, proxy
+host-suffix, suno.com, proxy
+host-suffix, suno.ai, proxy
+host-suffix, udio.com, proxy
+host-suffix, descript.com, proxy
+host-suffix, otter.ai, proxy
+host-suffix, fireflies.ai, proxy
+host-suffix, assemblyai.com, proxy
+host-suffix, deepgram.com, proxy
+host-suffix, play.ht, proxy
+host-suffix, murf.ai, proxy
+host-suffix, resemble.ai, proxy
+host-suffix, speechify.com, proxy
+host-suffix, aiva.ai, proxy
+host-suffix, soundraw.io, proxy
+
+# ============================================================
+# 十二、办公 / 演示 / 翻译 / 其它 AI 应用
+# ============================================================
+host-suffix, gamma.app, proxy
+host-suffix, napkin.ai, proxy
+host-suffix, tome.app, proxy
+host-suffix, beautiful.ai, proxy
+host-suffix, canva.com, proxy
+host-suffix, adobe.com, proxy
+host-suffix, firefly.adobe.com, proxy
+host-suffix, notion.so, proxy
+host-suffix, notion.com, proxy
+host-suffix, deepl.com, proxy
+host-suffix, grammarly.com, proxy
+host-suffix, jasper.ai, proxy
+host-suffix, copy.ai, proxy
+host-suffix, writesonic.com, proxy
+host-suffix, quillbot.com, proxy
+host-suffix, wordtune.com, proxy
+host-suffix, mem.ai, proxy
+host-suffix, reflect.app, proxy
+host-suffix, tldv.io, proxy
+host-suffix, fathom.video, proxy
+host-suffix, grain.com, proxy
+host-suffix, krisp.ai, proxy
+host-suffix, tavus.io, proxy
+host-suffix, wordware.ai, proxy
+
+# ============================================================
+# 十三、Apple Intelligence（需代理的精确域名）
+# ============================================================
+host, guzzoni.apple.com, proxy
+host, guzzoni.smoot.apple.com, proxy
+host, gspe1-ssl.ls.apple.com, proxy
+host, smoot.apple.com, proxy
+host, apple-relay.apple.com, proxy
+host, apple-relay.cloudflare.com, proxy
+host, apple-relay.fastly-edge.com, proxy
+host, cp4.cloudflare.com, proxy
+
+# ============================================================
+# 可选区（默认注释，宽泛第三方域，会连坐其它网站）
+# 登录/付款/客服异常时再逐条临时开启，日常不要整段启用。
+# ============================================================
+# host-suffix, auth0.com, proxy
+# host-suffix, stripe.com, proxy
+# host-suffix, checkout.com, proxy
+# host-suffix, sentry.io, proxy
+# host-suffix, intercom.io, proxy
+# host-suffix, intercomcdn.com, proxy
+# host-suffix, segment.io, proxy
+# host-suffix, launchdarkly.com, proxy
+# host-suffix, algolia.net, proxy
+# host-suffix, openai.azure.com, proxy
+# host-suffix, ai.com, proxy
+# host-keyword, openai, proxy
+
