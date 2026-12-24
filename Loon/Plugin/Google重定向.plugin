@@ -1,0 +1,9 @@
+#!name=Google搜索重定向
+#!desc=将 Google 中国域名重定向至 Google.com，地图域名重定向至 Google Maps。
+#!author=@可莉
+#!homepage=https://hub.kele.one
+#!loon_version=3.5.1
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/(www\.)?(g|google)\.cn/i then redirect(307, "https://www.google.com")
+request if ${url} ~= /^https?:\/\/(ditu|maps)\.google\.cn/i then redirect(307, "https://maps.google.com")
