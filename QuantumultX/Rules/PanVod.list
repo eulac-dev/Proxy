@@ -1,20 +1,25 @@
 # NAME: PanVod
 # AUTHOR: eulac-dev
 # REPO: https://github.com/eulac-dev/Proxy
-# UPDATED: 2026-08-14  22:27
-# TOTAL: 47
+# UPDATED: 2026-12-26  08:44
+# TOTAL: 52
 
 #115
-HOST,fhnfile.oss-cn-shenzhen.aliyuncs.com,PanVod
-HOST-SUFFIX,115.com,PanVod
-HOST-SUFFIX,115cdn.com,PanVod
-HOST-SUFFIX,115cdn.net,PanVod
-HOST-SUFFIX,115img.com,PanVod
-HOST-SUFFIX,116cd.cn,PanVod
-HOST-SUFFIX,116cd.com,PanVod
-HOST-SUFFIX,116cd.net,PanVod
-HOST-SUFFIX,anxia.com,PanVod
-HOST-SUFFIX,sq.cc,PanVod
+HOST,fhnfile.oss-cn-shenzhen.aliyuncs.com
+HOST,115.com
+HOST,115cdn.com
+HOST,115cdn.net
+HOST,115img.com
+HOST,116cd.cn
+HOST,116cd.com
+HOST,116cd.net
+HOST,anxia.com
+HOST,sq.cc
+HOST,115cloud.cn
+HOST,115cloud.com
+HOST,115cloud.net
+HOST,115meta.com
+HOST,115vod.com
 
 #阿里/夸克/UC
 HOST,ynuf.aliapp.org,PanVod
