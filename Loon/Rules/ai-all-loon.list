@@ -1,0 +1,420 @@
+# 全球 AI 软件（排除中国）· Loon 分流规则
+# 整理日期：2026-12-26
+# 启用规则：310 条 + 12 条注释可选，策略统一为「新加坡专组」
+# （与你现有 Ai 订阅集合的策略一致；想换组批量替换即可）。
+# 范围：主流海外 AI（对话、API、编程、图像、视频、音频、
+# 搜索、办公、本地模型工具），排除中国 AI：DeepSeek、
+# 通义千问、Kimi、智谱 GLM、豆包、文心一言、MiniMax、
+# 可灵、海螺、Manus、Dify、Trae 等不在本文件内，落 FINAL。
+# HeyGen/Genspark/Novita 按注册地/总部为海外公司收录并标注，
+# 若按创始团队背景算中国 AI，删标注行即可。
+#
+# 用法（二选一）：
+#   1. 作为订阅规则：把本文件放到可访问的 URL，在 Loon
+#      配置→订阅规则里添加，策略选新加坡专组。
+#   2. 作为本地规则：把下面规则行粘贴到配置 [Rule] 段，
+#      放在 FINAL 之前、GEOIP_CN 之前。
+# 注意：
+#   - 绑固定地区节点，不要自动测速跳出口：ChatGPT/Claude/
+#     Gemini/Grok 按出口 IP 判地区与风控。Gemini API/iOS
+#     版不支持香港节点，新加坡可用。
+#   - 不要对 chatgpt.com/claude.ai/gemini.google.com 开
+#     MITM，证书校验会断连。
+#   - ChatGPT Voice 走 UDP，节点需支持 UDP 转发；
+#     udp-fallback-mode 保持 REJECT（你现在就是）。
+#   - google.com/microsoft.com/azure.com/adobe.com/
+#     notion.so/vercel.com 等整站后缀会让整站走新加坡专组，
+#     不止 AI 功能；与你现有 Google 集合（故障转移）重叠时
+#     本地规则优先、订阅规则按添加顺序，先到先得，留意
+#     Google 流量实际走哪个组。
+#   - 域名会轮换，完整性以当前主流服务为准，不能保证
+#     永不遗漏；发现落 FINAL 的 AI 域名发我补。
+#        前先把文件末尾可选区的 openai.azure.com 取消
+
+# ============================================================
+# 一、OpenAI / ChatGPT / Sora / Codex
+# ============================================================
+DOMAIN-SUFFIX,chatgpt.com,新加坡专组
+DOMAIN-SUFFIX,openai.com,新加坡专组
+DOMAIN-SUFFIX,oaistatic.com,新加坡专组
+DOMAIN-SUFFIX,oaiusercontent.com,新加坡专组
+DOMAIN-SUFFIX,oaistatsig.com,新加坡专组
+DOMAIN-SUFFIX,chat.com,新加坡专组
+DOMAIN-SUFFIX,chatgpt.site,新加坡专组
+DOMAIN-SUFFIX,sora.com,新加坡专组
+DOMAIN-SUFFIX,searchgpt.com,新加坡专组
+DOMAIN-SUFFIX,crixet.com,新加坡专组
+DOMAIN-SUFFIX,openai.org,新加坡专组
+DOMAIN-SUFFIX,openaimerge.com,新加坡专组
+DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,新加坡专组
+DOMAIN-SUFFIX,chat.openai.com.cdn.cloudflare.net,新加坡专组
+DOMAIN-SUFFIX,chatgpt.livekit.cloud,新加坡专组
+DOMAIN-SUFFIX,host.livekit.cloud,新加坡专组
+DOMAIN-SUFFIX,turn.livekit.cloud,新加坡专组
+DOMAIN,openaiapi-site.azureedge.net,新加坡专组
+DOMAIN,openaiassets.blob.core.windows.net,新加坡专组
+DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,新加坡专组
+DOMAIN,openaicom.imgix.net,新加坡专组
+DOMAIN,openaicomproductionae4b.blob.core.windows.net,新加坡专组
+DOMAIN,production-openaicom-storage.azureedge.net,新加坡专组
+DOMAIN,openai-api.arkoselabs.com,新加坡专组
+DOMAIN,client-api.arkoselabs.com,新加坡专组
+DOMAIN,challenges.cloudflare.com,新加坡专组
+DOMAIN,checkout.stripe.com,新加坡专组
+DOMAIN,js.stripe.com,新加坡专组
+DOMAIN,m.stripe.network,新加坡专组
+DOMAIN,q.stripe.com,新加坡专组
+DOMAIN,browser-intake-datadoghq.com,新加坡专组
+DOMAIN,o207216.ingest.sentry.io,新加坡专组
+DOMAIN,o207216.ingest.us.sentry.io,新加坡专组
+DOMAIN,o33249.ingest.sentry.io,新加坡专组
+DOMAIN,o33249.ingest.us.sentry.io,新加坡专组
+DOMAIN,openai.qualtrics.com,新加坡专组
+DOMAIN,static.cloudflareinsights.com,新加坡专组
+DOMAIN,api.statsig.com,新加坡专组
+DOMAIN,events.statsigapi.net,新加坡专组
+DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com,新加坡专组
+IP-CIDR,102.37.57.54/32,新加坡专组
+IP-CIDR,13.71.25.29/32,新加坡专组
+IP-CIDR,135.220.40.201/32,新加坡专组
+IP-CIDR,172.203.39.49/32,新加坡专组
+IP-CIDR,172.207.173.200/32,新加坡专组
+IP-CIDR,172.214.226.198/32,新加坡专组
+IP-CIDR,191.233.251.27/32,新加坡专组
+IP-CIDR,20.162.96.163/32,新加坡专组
+IP-CIDR,20.168.48.117/32,新加坡专组
+IP-CIDR,20.184.36.134/32,新加坡专组
+IP-CIDR,20.203.144.245/32,新加坡专组
+IP-CIDR,20.74.221.21/32,新加坡专组
+IP-CIDR,4.151.200.38/32,新加坡专组
+IP-CIDR,4.155.146.196/32,新加坡专组
+IP-CIDR,4.197.172.116/32,新加坡专组
+IP-CIDR,4.217.235.100/32,新加坡专组
+IP-CIDR,4.245.198.13/32,新加坡专组
+IP-CIDR,40.118.236.137/32,新加坡专组
+IP-CIDR,51.4.112.173/32,新加坡专组
+IP-CIDR,52.143.181.161/32,新加坡专组
+IP-CIDR,68.155.152.41/32,新加坡专组
+IP-CIDR,72.146.20.246/32,新加坡专组
+IP-CIDR,74.248.148.7/32,新加坡专组
+
+# ============================================================
+# 二、Anthropic / Claude
+# ============================================================
+DOMAIN-SUFFIX,anthropic.com,新加坡专组
+DOMAIN-SUFFIX,claude.ai,新加坡专组
+DOMAIN-SUFFIX,claude.com,新加坡专组
+DOMAIN-SUFFIX,claude.dev,新加坡专组
+DOMAIN-SUFFIX,claude.site,新加坡专组
+DOMAIN-SUFFIX,claudeusercontent.com,新加坡专组
+DOMAIN-SUFFIX,claudemcpclient.com,新加坡专组
+DOMAIN,clau.de,新加坡专组
+DOMAIN,cdn.usefathom.com,新加坡专组
+DOMAIN,servd-anthropic-website.b-cdn.net,新加坡专组
+
+# ============================================================
+# 三、Google AI（Gemini / AI Studio / NotebookLM / Jules）
+# ============================================================
+DOMAIN-SUFFIX,gemini.google.com,新加坡专组
+DOMAIN-SUFFIX,gemini.google,新加坡专组
+DOMAIN-SUFFIX,bard.google.com,新加坡专组
+DOMAIN-SUFFIX,aistudio.google.com,新加坡专组
+DOMAIN-SUFFIX,makersuite.google.com,新加坡专组
+DOMAIN-SUFFIX,notebooklm.google.com,新加坡专组
+DOMAIN-SUFFIX,jules.google.com,新加坡专组
+DOMAIN-SUFFIX,deepmind.com,新加坡专组
+DOMAIN-SUFFIX,deepmind.google,新加坡专组
+DOMAIN-SUFFIX,generativeai.google,新加坡专组
+DOMAIN-SUFFIX,g.ai,新加坡专组
+DOMAIN-SUFFIX,antigravity.google,新加坡专组
+DOMAIN-SUFFIX,ai.studio,新加坡专组
+DOMAIN-SUFFIX,kaggle.com,新加坡专组
+DOMAIN-SUFFIX,kaggleusercontent.com,新加坡专组
+DOMAIN-SUFFIX,google.com,新加坡专组
+DOMAIN-SUFFIX,googleapis.com,新加坡专组
+DOMAIN-SUFFIX,gstatic.com,新加坡专组
+DOMAIN-SUFFIX,googleusercontent.com,新加坡专组
+DOMAIN,ai.google.dev,新加坡专组
+DOMAIN,aisandbox-pa.googleapis.com,新加坡专组
+DOMAIN,robinfrontend-pa.googleapis.com,新加坡专组
+DOMAIN,generativelanguage.googleapis.com,新加坡专组
+DOMAIN,alkalicore-pa.clients6.google.com,新加坡专组
+DOMAIN,alkalimakersuite-pa.clients6.google.com,新加坡专组
+DOMAIN,antigravity-pa.googleapis.com,新加坡专组
+DOMAIN,antigravity.googleapis.com,新加坡专组
+DOMAIN,aicode.googleapis.com,新加坡专组
+DOMAIN,aida.googleapis.com,新加坡专组
+DOMAIN,geminiweb-pa.clients.google.com,新加坡专组
+DOMAIN,geminiweb-pa.clients6.google.com,新加坡专组
+DOMAIN,gemini.gstatic.com,新加坡专组
+DOMAIN,proactivebackend-pa.googleapis.com,新加坡专组
+DOMAIN,geller-pa.googleapis.com,新加坡专组
+DOMAIN,colab.google.com,新加坡专组
+DOMAIN,colab.research.google.com,新加坡专组
+
+# ============================================================
+# 四、xAI Grok / Groq
+# ============================================================
+DOMAIN-SUFFIX,grok.com,新加坡专组
+DOMAIN-SUFFIX,x.ai,新加坡专组
+DOMAIN-SUFFIX,grokipedia.com,新加坡专组
+DOMAIN-SUFFIX,groksupport.com,新加坡专组
+DOMAIN-SUFFIX,grokusercontent.com,新加坡专组
+DOMAIN-SUFFIX,groktpcontent.com,新加坡专组
+DOMAIN-SUFFIX,grok-sandbox.com,新加坡专组
+DOMAIN-SUFFIX,groq.com,新加坡专组
+DOMAIN,grok.x.com,新加坡专组
+DOMAIN,xai.chronosphere.io,新加坡专组
+
+# ============================================================
+# 五、Meta AI / Muse
+# ============================================================
+DOMAIN-SUFFIX,muse.ai,新加坡专组
+DOMAIN-SUFFIX,metaaivm.com,新加坡专组
+DOMAIN-SUFFIX,metaaiusercontent.com,新加坡专组
+DOMAIN-SUFFIX,meta.ai,新加坡专组
+DOMAIN-SUFFIX,museai.com,新加坡专组
+DOMAIN,hatch.ecto1.ai,新加坡专组
+DOMAIN,hatch.club,新加坡专组
+DOMAIN,node.hatch.one,新加坡专组
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com,新加坡专组
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com,新加坡专组
+DOMAIN,shortwave.facebook.com,新加坡专组
+DOMAIN,edge-metaclaw.c10r.facebook.com,新加坡专组
+DOMAIN,edge-metaclaw-http.c10r.facebook.com,新加坡专组
+DOMAIN,ep7.facebook.com,新加坡专组
+DOMAIN,auth.meta.com,新加坡专组
+DOMAIN,accounts.meta.com,新加坡专组
+DOMAIN,accountscenter.meta.com,新加坡专组
+DOMAIN,gateway.accountscenter.meta.com,新加坡专组
+DOMAIN,meta.graph.meta.com,新加坡专组
+DOMAIN,ar.graph.meta.com,新加坡专组
+DOMAIN,graph.facebook.com,新加坡专组
+DOMAIN,b-graph.facebook.com,新加坡专组
+DOMAIN,connect.facebook.net,新加坡专组
+
+# ============================================================
+# 六、Microsoft Copilot / Azure AI
+# ============================================================
+DOMAIN-SUFFIX,copilot.microsoft.com,新加坡专组
+DOMAIN-SUFFIX,microsoft.com,新加坡专组
+DOMAIN-SUFFIX,msn.com,新加坡专组
+DOMAIN-SUFFIX,bing.com,新加坡专组
+DOMAIN-SUFFIX,azure.com,新加坡专组
+DOMAIN,api.msn.com,新加坡专组
+DOMAIN,assets.msn.com,新加坡专组
+DOMAIN,sydney.bing.com,新加坡专组
+DOMAIN,www.bing.com,新加坡专组
+
+# ============================================================
+# 七、搜索与研究型 AI
+# ============================================================
+DOMAIN-SUFFIX,perplexity.ai,新加坡专组
+DOMAIN-SUFFIX,perplexity.com,新加坡专组
+DOMAIN-SUFFIX,pplx.ai,新加坡专组
+DOMAIN-SUFFIX,you.com,新加坡专组
+DOMAIN-SUFFIX,phind.com,新加坡专组
+DOMAIN-SUFFIX,elicit.com,新加坡专组
+DOMAIN-SUFFIX,consensus.app,新加坡专组
+DOMAIN-SUFFIX,scite.ai,新加坡专组
+DOMAIN-SUFFIX,semanticscholar.org,新加坡专组
+DOMAIN-SUFFIX,duck.ai,新加坡专组
+DOMAIN-SUFFIX,duckduckgo.com,新加坡专组
+# 边界项：Genspark 为美国公司（总部 Palo Alto），创始人为前百度高管；按团队背景算中国 AI 则删此条
+DOMAIN-SUFFIX,genspark.ai,新加坡专组
+DOMAIN-SUFFIX,venice.ai,新加坡专组
+DOMAIN-SUFFIX,diabrowser.com,新加坡专组
+DOMAIN-SUFFIX,brave.com,新加坡专组
+DOMAIN,lumo.proton.me,新加坡专组
+DOMAIN,lumo-api.proton.me,新加坡专组
+DOMAIN,pplx-res.cloudinary.com,新加坡专组
+
+# ============================================================
+# 八、模型 API 平台与聚合
+# ============================================================
+DOMAIN-SUFFIX,mistral.ai,新加坡专组
+DOMAIN-SUFFIX,cohere.com,新加坡专组
+DOMAIN-SUFFIX,cohere.ai,新加坡专组
+DOMAIN-SUFFIX,together.ai,新加坡专组
+DOMAIN-SUFFIX,together.xyz,新加坡专组
+DOMAIN-SUFFIX,replicate.com,新加坡专组
+DOMAIN-SUFFIX,replicate.delivery,新加坡专组
+DOMAIN-SUFFIX,openrouter.ai,新加坡专组
+DOMAIN-SUFFIX,huggingface.co,新加坡专组
+DOMAIN-SUFFIX,hf.co,新加坡专组
+# hf.space 是 Hugging Face Spaces 的应用托管域（*.hf.space），任何人可发布应用；不用 Spaces 可删此条
+DOMAIN-SUFFIX,hf.space,新加坡专组
+DOMAIN-SUFFIX,langchain.com,新加坡专组
+DOMAIN-SUFFIX,poe.com,新加坡专组
+DOMAIN-SUFFIX,character.ai,新加坡专组
+DOMAIN-SUFFIX,pi.ai,新加坡专组
+DOMAIN-SUFFIX,inflection.ai,新加坡专组
+DOMAIN-SUFFIX,ai21.com,新加坡专组
+DOMAIN-SUFFIX,aleph-alpha.com,新加坡专组
+DOMAIN-SUFFIX,deepinfra.com,新加坡专组
+DOMAIN-SUFFIX,fireworks.ai,新加坡专组
+# 边界项：Novita 总部旧金山、美国公司，创始团队为华人；按团队背景算中国 AI 则删此条
+DOMAIN-SUFFIX,novita.ai,新加坡专组
+DOMAIN-SUFFIX,cerebras.ai,新加坡专组
+DOMAIN-SUFFIX,sambanova.ai,新加坡专组
+DOMAIN-SUFFIX,fal.ai,新加坡专组
+DOMAIN-SUFFIX,fal.run,新加坡专组
+DOMAIN-SUFFIX,modal.com,新加坡专组
+DOMAIN-SUFFIX,modal.run,新加坡专组
+DOMAIN-SUFFIX,baseten.co,新加坡专组
+DOMAIN-SUFFIX,anyscale.com,新加坡专组
+DOMAIN,gateway.ai.cloudflare.com,新加坡专组
+DOMAIN,api.cloudflare.com,新加坡专组
+DOMAIN,api.ngc.nvidia.com,新加坡专组
+DOMAIN,api.nvidia.com,新加坡专组
+DOMAIN,build.nvidia.com,新加坡专组
+DOMAIN-WILDCARD,bedrock-runtime.*.amazonaws.com,新加坡专组
+DOMAIN-WILDCARD,bedrock.*.amazonaws.com,新加坡专组
+DOMAIN-WILDCARD,bedrock-mantle.*.api.aws,新加坡专组
+
+# ============================================================
+# 九、AI 编程
+# ============================================================
+DOMAIN-SUFFIX,cursor.com,新加坡专组
+DOMAIN-SUFFIX,cursor.sh,新加坡专组
+DOMAIN-SUFFIX,windsurf.com,新加坡专组
+DOMAIN-SUFFIX,codeium.com,新加坡专组
+DOMAIN-SUFFIX,githubcopilot.com,新加坡专组
+DOMAIN-SUFFIX,jetbrains.ai,新加坡专组
+DOMAIN-SUFFIX,grazie.ai,新加坡专组
+DOMAIN-SUFFIX,tabnine.com,新加坡专组
+DOMAIN-SUFFIX,replit.com,新加坡专组
+DOMAIN-SUFFIX,replit.dev,新加坡专组
+DOMAIN-SUFFIX,repl.co,新加坡专组
+DOMAIN-SUFFIX,v0.dev,新加坡专组
+DOMAIN-SUFFIX,vercel.com,新加坡专组
+DOMAIN-SUFFIX,bolt.new,新加坡专组
+DOMAIN-SUFFIX,lovable.dev,新加坡专组
+DOMAIN-SUFFIX,sourcegraph.com,新加坡专组
+DOMAIN-SUFFIX,continue.dev,新加坡专组
+DOMAIN-SUFFIX,greptile.com,新加坡专组
+DOMAIN-SUFFIX,augmentcode.com,新加坡专组
+DOMAIN-SUFFIX,cline.bot,新加坡专组
+DOMAIN-SUFFIX,roocode.com,新加坡专组
+DOMAIN-SUFFIX,kiro.dev,新加坡专组
+DOMAIN-SUFFIX,devin.ai,新加坡专组
+DOMAIN-SUFFIX,zed.dev,新加坡专组
+DOMAIN,grazie.aws.intellij.net,新加坡专组
+DOMAIN,aws-language-servers.us-east-1.amazonaws.com,新加坡专组
+DOMAIN,aws-toolkit-language-servers.amazonaws.com,新加坡专组
+DOMAIN,client-telemetry.us-east-1.amazonaws.com,新加坡专组
+
+# ============================================================
+# 十、图像 / 视频生成
+# ============================================================
+DOMAIN-SUFFIX,midjourney.com,新加坡专组
+DOMAIN-SUFFIX,runwayml.com,新加坡专组
+DOMAIN-SUFFIX,runway.com,新加坡专组
+DOMAIN-SUFFIX,pika.art,新加坡专组
+DOMAIN-SUFFIX,lumalabs.ai,新加坡专组
+DOMAIN-SUFFIX,dreammachine.ai,新加坡专组
+DOMAIN-SUFFIX,stability.ai,新加坡专组
+DOMAIN-SUFFIX,stabilityai.com,新加坡专组
+DOMAIN-SUFFIX,ideogram.ai,新加坡专组
+DOMAIN-SUFFIX,leonardo.ai,新加坡专组
+DOMAIN-SUFFIX,civitai.com,新加坡专组
+DOMAIN-SUFFIX,krea.ai,新加坡专组
+DOMAIN-SUFFIX,recraft.ai,新加坡专组
+DOMAIN-SUFFIX,higgsfield.ai,新加坡专组
+DOMAIN-SUFFIX,topazlabs.com,新加坡专组
+# 边界项：HeyGen 2020 年创于深圳，2022 年迁洛杉矶、2023 年注销深圳实体；按创始地算中国 AI 则删此条
+DOMAIN-SUFFIX,heygen.com,新加坡专组
+DOMAIN-SUFFIX,synthesia.io,新加坡专组
+DOMAIN-SUFFIX,d-id.com,新加坡专组
+DOMAIN-SUFFIX,veed.io,新加坡专组
+DOMAIN-SUFFIX,pika.style,新加坡专组
+DOMAIN-SUFFIX,magnific.ai,新加坡专组
+DOMAIN-SUFFIX,freepik.com,新加坡专组
+DOMAIN-SUFFIX,blackforestlabs.ai,新加坡专组
+DOMAIN-SUFFIX,bfl.ai,新加坡专组
+DOMAIN-SUFFIX,flux.ai,新加坡专组
+DOMAIN-SUFFIX,reve.art,新加坡专组
+
+# ============================================================
+# 十一、音频 / 语音 / 音乐
+# ============================================================
+DOMAIN-SUFFIX,elevenlabs.io,新加坡专组
+DOMAIN-SUFFIX,suno.com,新加坡专组
+DOMAIN-SUFFIX,suno.ai,新加坡专组
+DOMAIN-SUFFIX,udio.com,新加坡专组
+DOMAIN-SUFFIX,descript.com,新加坡专组
+DOMAIN-SUFFIX,otter.ai,新加坡专组
+DOMAIN-SUFFIX,fireflies.ai,新加坡专组
+DOMAIN-SUFFIX,assemblyai.com,新加坡专组
+DOMAIN-SUFFIX,deepgram.com,新加坡专组
+DOMAIN-SUFFIX,play.ht,新加坡专组
+DOMAIN-SUFFIX,murf.ai,新加坡专组
+DOMAIN-SUFFIX,resemble.ai,新加坡专组
+DOMAIN-SUFFIX,speechify.com,新加坡专组
+DOMAIN-SUFFIX,aiva.ai,新加坡专组
+DOMAIN-SUFFIX,soundraw.io,新加坡专组
+
+# ============================================================
+# 十二、办公 / 演示 / 翻译 / 其它 AI 应用
+# ============================================================
+DOMAIN-SUFFIX,gamma.app,新加坡专组
+DOMAIN-SUFFIX,napkin.ai,新加坡专组
+DOMAIN-SUFFIX,tome.app,新加坡专组
+DOMAIN-SUFFIX,beautiful.ai,新加坡专组
+DOMAIN-SUFFIX,canva.com,新加坡专组
+DOMAIN-SUFFIX,adobe.com,新加坡专组
+DOMAIN-SUFFIX,firefly.adobe.com,新加坡专组
+DOMAIN-SUFFIX,notion.so,新加坡专组
+DOMAIN-SUFFIX,notion.com,新加坡专组
+DOMAIN-SUFFIX,deepl.com,新加坡专组
+DOMAIN-SUFFIX,grammarly.com,新加坡专组
+DOMAIN-SUFFIX,jasper.ai,新加坡专组
+DOMAIN-SUFFIX,copy.ai,新加坡专组
+DOMAIN-SUFFIX,writesonic.com,新加坡专组
+DOMAIN-SUFFIX,quillbot.com,新加坡专组
+DOMAIN-SUFFIX,wordtune.com,新加坡专组
+DOMAIN-SUFFIX,mem.ai,新加坡专组
+DOMAIN-SUFFIX,reflect.app,新加坡专组
+DOMAIN-SUFFIX,tldv.io,新加坡专组
+DOMAIN-SUFFIX,fathom.video,新加坡专组
+DOMAIN-SUFFIX,grain.com,新加坡专组
+DOMAIN-SUFFIX,krisp.ai,新加坡专组
+DOMAIN-SUFFIX,tavus.io,新加坡专组
+DOMAIN-SUFFIX,wordware.ai,新加坡专组
+
+# ============================================================
+# 十三、Apple Intelligence（需代理的精确域名）
+# ============================================================
+DOMAIN,guzzoni.apple.com,新加坡专组
+DOMAIN,guzzoni.smoot.apple.com,新加坡专组
+DOMAIN,gspe1-ssl.ls.apple.com,新加坡专组
+DOMAIN,smoot.apple.com,新加坡专组
+DOMAIN,apple-relay.apple.com,新加坡专组
+DOMAIN,apple-relay.cloudflare.com,新加坡专组
+DOMAIN,apple-relay.fastly-edge.com,新加坡专组
+DOMAIN,cp4.cloudflare.com,新加坡专组
+
+# ============================================================
+# 十四、本地模型工具（官网/模型下载走代理，本地推理本身不联网）
+# ============================================================
+DOMAIN-SUFFIX,ollama.com,新加坡专组
+DOMAIN-SUFFIX,ollama.ai,新加坡专组
+DOMAIN-SUFFIX,lmstudio.ai,新加坡专组
+
+# ============================================================
+# 可选区（默认注释，宽泛第三方域，会连坐其它网站）
+# 登录/付款/客服异常时再逐条临时开启，日常不要整段启用。
+# ============================================================
+# DOMAIN-SUFFIX,auth0.com,新加坡专组
+# DOMAIN-SUFFIX,stripe.com,新加坡专组
+# DOMAIN-SUFFIX,checkout.com,新加坡专组
+# DOMAIN-SUFFIX,sentry.io,新加坡专组
+# DOMAIN-SUFFIX,intercom.io,新加坡专组
+# DOMAIN-SUFFIX,intercomcdn.com,新加坡专组
+# DOMAIN-SUFFIX,segment.io,新加坡专组
+# DOMAIN-SUFFIX,launchdarkly.com,新加坡专组
+# DOMAIN-SUFFIX,algolia.net,新加坡专组
+# DOMAIN-SUFFIX,openai.azure.com,新加坡专组
+# DOMAIN-SUFFIX,ai.com,新加坡专组
+# DOMAIN-KEYWORD,openai,新加坡专组
+
